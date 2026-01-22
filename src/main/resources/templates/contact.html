@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Contact</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" role="region" aria-label="Contact">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Contact Us</h1>
+                </header>
+
+                <p class="subtitle">Get in touch with us for any questions or support.</p>
+
+                <div class="content">
+                    <div class="kpi" aria-label="Contact Info">
+                        <div class="kpi-item">
+                            <div class="label">Email</div>
+                            <div class="value">info@demo.com</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Phone</div>
+                            <div class="value">+1 234 567 890</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Response Time</div>
+                            <div class="value">24h</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a class="btn primary" href="/contact/form">Send Message</a>
+                    <a class="btn" href="/contact/support">Support</a>
+                </div>
+
+                <div class="footer">
+                    <span>We typically respond within 24 hours.</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

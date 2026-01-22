@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+
+<head>
+    <title>Login</title> 
+</head>
+<body>      
+
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" role="region" aria-label="Login">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Login</h1>   
+                </header>
+                <p class="subtitle">
+                    Sign in to your account to continue.
+                </p>
+                
+                <!-- Success/Error Messages -->
+                <div th:if="${successMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; color: #86efac;">
+                    <span th:text="${successMessage}">Success message</span>
+                </div>
+                <div th:if="${errorMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #fca5a5;">
+                    <span th:text="${errorMessage}">Error message</span>
+                </div>
+                
+                <!-- Login Form -->
+                <div class="content">
+                    <form th:action="@{/login}" method="post" style="display: grid; gap: 16px;">
+                        
+                        <!-- Email or Username Field -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label for="loginOrEmail" style="color: var(--muted); font-size: 0.9rem; font-weight: 500;">
+                                Username or Email <span style="color: #f87171;">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="loginOrEmail" 
+                                name="loginOrEmail" 
+                                required 
+                                placeholder="Enter your username or email"
+                                style="padding: 10px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); font-size: 1rem; transition: all 120ms;"
+                                onfocus="this.style.borderColor='var(--accent)'; this.style.background='rgba(255,255,255,0.08)';"
+                                onblur="this.style.borderColor='rgba(255,255,255,0.12)'; this.style.background='rgba(255,255,255,0.06)';"
+                            />
+                        </div>
+                        
+                        <!-- Password Field -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label for="password" style="color: var(--muted); font-size: 0.9rem; font-weight: 500;">
+                                Password <span style="color: #f87171;">*</span>
+                            </label>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                required 
+                                placeholder="Enter your password"
+                                style="padding: 10px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); font-size: 1rem; transition: all 120ms;"
+                                onfocus="this.style.borderColor='var(--accent)'; this.style.background='rgba(255,255,255,0.08)';"
+                                onblur="this.style.borderColor='rgba(255,255,255,0.12)'; this.style.background='rgba(255,255,255,0.06)';"
+                            />
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="actions" style="padding: 0; margin-top: 8px;">
+                            <button type="submit" class="btn primary" style="width: 100%;">
+                                Sign In
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="footer">
+                    <span>Don't have an account? <a href="/register" style="color: var(--accent); text-decoration: none;">Register here</a></span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

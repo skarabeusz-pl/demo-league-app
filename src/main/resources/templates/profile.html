@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+
+<head>
+    <title>Profile</title> 
+</head>
+<body>      
+
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" role="region" aria-label="User Profile" style="max-width: 500px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Player Profile</h1>   
+                </header>
+                
+                <!-- Football Card Style Profile -->
+                <div class="content" style="padding: 0;">
+                    <!-- Player Card -->
+                    <div style="background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(168,85,247,0.15)); border: 2px solid rgba(59,130,246,0.3); border-radius: 12px; padding: 24px; margin: 0 32px 24px;">
+                        
+                        <!-- Avatar Section -->
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <div style="width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; background: conic-gradient(from 180deg at 50% 50%, #3b82f6, #06b6d4, #a855f7, #3b82f6); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(59,130,246,0.4);">
+                                <div style="width: 112px; height: 112px; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center;">
+                                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Username -->
+                        <div style="text-align: center; margin-bottom: 24px;">
+                            <h2 th:text="${user.login}" style="font-size: 1.75rem; font-weight: 700; margin-bottom: 4px; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Username</h2>
+                            <p style="color: var(--muted); font-size: 0.9rem;" th:text="${user.email}">email@example.com</p>
+                        </div>
+                        
+                        <!-- Player Stats Grid -->
+                        <div style="display: grid; gap: 12px;">
+                            
+                            <!-- In-Game ID -->
+                            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                        <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                                        <polyline points="17 2 12 7 7 2"></polyline>
+                                    </svg>
+                                    <span style="color: var(--muted); font-size: 0.9rem;">In-Game ID</span>
+                                </div>
+                                <span th:text="${user.inGameId != null and !user.inGameId.isEmpty()} ? ${user.inGameId} : 'Not set'" style="font-weight: 600; color: var(--text);">Not set</span>
+                            </div>
+                            
+                            <!-- Team/Club -->
+                            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg>
+                                    <span style="color: var(--muted); font-size: 0.9rem;">Team</span>
+                                </div>
+                                <span th:text="${user.team != null} ? ${user.team.name} : 'Free Agent'" style="font-weight: 600; color: var(--text);">Free Agent</span>
+                            </div>
+                            
+                            <!-- Position -->
+                            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                    <span style="color: var(--muted); font-size: 0.9rem;">Position</span>
+                                </div>
+                                <span th:text="${user.position != null and !user.position.isEmpty()} ? ${user.position} : 'Not set'" style="font-weight: 600; color: var(--text);">Not set</span>
+                            </div>
+                            
+                            <!-- Shirt Number -->
+                            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                        <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                                    </svg>
+                                    <span style="color: var(--muted); font-size: 0.9rem;">Shirt Number</span>
+                                </div>
+                                <span th:text="${user.shirtNumber != null and user.shirtNumber > 0} ? ${user.shirtNumber} : 'Not set'" style="font-weight: 600; color: var(--text);">Not set</span>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <!-- Account Info -->
+                    <div style="padding: 0 32px 28px;">
+                        <h3 style="margin-bottom: 12px; font-size: 1.1rem;">Account Information</h3>
+                        <div style="display: grid; gap: 8px;">
+                            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                                <span style="color: var(--muted);">User ID</span>
+                                <span th:text="${user.id}" style="font-weight: 500;">#1</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                                <span style="color: var(--muted);">Email</span>
+                                <span th:text="${user.email}" style="font-weight: 500;">email@example.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <a class="btn primary" href="/profile/edit">Edit Profile</a>
+                    <a class="btn" href="/main">Back to Home</a>
+                </div>
+                
+                <div class="footer">
+                    <span>Update your profile information anytime.</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

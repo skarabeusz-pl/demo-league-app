@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+
+<head>
+    <title>Edit Profile</title> 
+</head>
+<body>      
+
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" role="region" aria-label="Edit Profile" style="max-width: 600px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Edit Profile</h1>   
+                </header>
+                <p class="subtitle">
+                    Update your player information.
+                </p>
+                
+                <!-- Success/Error Messages -->
+                <div th:if="${successMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; color: #86efac;">
+                    <span th:text="${successMessage}">Success message</span>
+                </div>
+                <div th:if="${errorMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #fca5a5;">
+                    <span th:text="${errorMessage}">Error message</span>
+                </div>
+                
+                <!-- Edit Profile Form -->
+                <div class="content">
+                    <form th:action="@{/profile/edit}" method="post" style="display: grid; gap: 20px;">
+                        
+                        <!-- Current User Info (Read-only) -->
+                        <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px;">
+                            <h3 style="margin-bottom: 12px; font-size: 1rem; color: var(--muted);">Account Details (Read-only)</h3>
+                            <div style="display: grid; gap: 8px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--muted);">Username:</span>
+                                    <span th:text="${user.login}" style="font-weight: 500;">username</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--muted);">Email:</span>
+                                    <span th:text="${user.email}" style="font-weight: 500;">email@example.com</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- In-Game ID Field -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label for="inGameId" style="color: var(--muted); font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                    <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                                    <polyline points="17 2 12 7 7 2"></polyline>
+                                </svg>
+                                In-Game ID
+                            </label>
+                            <input 
+                                type="text" 
+                                id="inGameId" 
+                                name="inGameId" 
+                                th:value="${user.inGameId}"
+                                maxlength="30"
+                                placeholder="Enter your in-game ID (max 30 characters)"
+                                style="padding: 12px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); font-size: 1rem; transition: all 120ms;"
+                                onfocus="this.style.borderColor='var(--accent)'; this.style.background='rgba(255,255,255,0.08)';"
+                                onblur="this.style.borderColor='rgba(255,255,255,0.12)'; this.style.background='rgba(255,255,255,0.06)';"
+                            />
+                            <small style="color: var(--muted); font-size: 0.8rem;">Maximum 30 characters</small>
+                        </div>
+                        
+                        <!-- Position Field -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label for="position" style="color: var(--muted); font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                Position
+                            </label>
+                            <select 
+                                id="position" 
+                                name="position"
+                                th:value="${user.position}"
+                                style="padding: 12px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); font-size: 1rem; cursor: pointer; transition: all 120ms;"
+                                onfocus="this.style.borderColor='var(--accent)'; this.style.background='rgba(255,255,255,0.08)';"
+                                onblur="this.style.borderColor='rgba(255,255,255,0.12)'; this.style.background='rgba(255,255,255,0.06)';"
+                            >
+                                <option value="" th:selected="${user.position == null or user.position.isEmpty()}">-- Select Position --</option>
+                                <option value="Goalkeeper" th:selected="${user.position == 'Goalkeeper'}">Goalkeeper</option>
+                                <option value="Central Defender" th:selected="${user.position == 'Central Defender'}">Central Defender</option>
+                                <option value="Fullback Defender" th:selected="${user.position == 'Fullback Defender'}">Fullback Defender</option>
+                                <option value="Wingback" th:selected="${user.position == 'Wingback'}">Wingback</option>
+                                <option value="Defensive Midfielder" th:selected="${user.position == 'Defensive Midfielder'}">Defensive Midfielder</option>
+                                <option value="Box-to-Box Midfielder" th:selected="${user.position == 'Box-to-Box Midfielder'}">Box-to-Box Midfielder</option>
+                                <option value="Offensive Midfielder" th:selected="${user.position == 'Offensive Midfielder'}">Offensive Midfielder</option>
+                                <option value="Winger" th:selected="${user.position == 'Winger'}">Winger</option>
+                                <option value="Striker" th:selected="${user.position == 'Striker'}">Striker</option>
+                            </select>
+                            <small style="color: var(--muted); font-size: 0.8rem;">Choose your preferred playing position</small>
+                        </div>
+                        
+                        <!-- Shirt Number Field -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label for="shirtNumber" style="color: var(--muted); font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                                </svg>
+                                Shirt Number
+                            </label>
+                            <input 
+                                type="number" 
+                                id="shirtNumber" 
+                                name="shirtNumber" 
+                                th:value="${user.shirtNumber}"
+                                min="1"
+                                max="99"
+                                placeholder="Enter shirt number (1-99)"
+                                style="padding: 12px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); font-size: 1rem; transition: all 120ms;"
+                                onfocus="this.style.borderColor='var(--accent)'; this.style.background='rgba(255,255,255,0.08)';"
+                                onblur="this.style.borderColor='rgba(255,255,255,0.12)'; this.style.background='rgba(255,255,255,0.06)';"
+                            />
+                            <small style="color: var(--muted); font-size: 0.8rem;">Numbers from 1 to 99 only</small>
+                        </div>
+                        
+                        <!-- Submit Buttons -->
+                        <div class="actions" style="padding: 0; margin-top: 12px; gap: 10px;">
+                            <button type="submit" class="btn primary" style="flex: 1;">
+                                Save Changes
+                            </button>
+                            <a href="/profile" class="btn" style="flex: 1; text-align: center; display: inline-block;">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="footer">
+                    <span>Your changes will be saved immediately.</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

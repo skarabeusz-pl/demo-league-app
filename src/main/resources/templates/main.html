@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Welcome</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" role="region" aria-label="Welcome">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Welcome to Demo Project</h1>
+                </header>
+
+                <p class="subtitle">This is a simple welcome page. Customize content and links below.</p>
+
+                <div class="content">
+                    <div class="kpi" aria-label="Quick info">
+                        <div class="kpi-item">
+                            <div class="label">Status</div>
+                            <div class="value">Operational</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Version</div>
+                            <div class="value">1.0.0</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Environment</div>
+                            <div class="value">Local</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a class="btn primary" href="/main">Get Started</a>
+                    <a class="btn" href="/about">About</a>
+                    <a class="btn" href="/contact">Contact</a>
+                </div>
+
+                <div class="footer">
+                    <span>Tip: Update links to match your routes.</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+
+<head>
+    <title>Admin Dashboard</title> 
+</head>
+<body>      
+
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" role="region" aria-label="Admin Dashboard" style="max-width: 900px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Admin Dashboard</h1>   
+                </header>
+                <p class="subtitle">
+                    Manage users, teams, and competitions.
+                </p>
+                
+                <!-- Success/Error Messages -->
+                <div th:if="${successMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; color: #86efac;">
+                    <span th:text="${successMessage}">Success message</span>
+                </div>
+                <div th:if="${errorMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #fca5a5;">
+                    <span th:text="${errorMessage}">Error message</span>
+                </div>
+                
+                <!-- Statistics Cards -->
+                <div class="content">
+                    <div class="kpi" aria-label="System Statistics">
+                        <div class="kpi-item">
+                            <div class="label">Total Users</div>
+                            <div class="value" th:text="${totalUsers}">0</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Total Teams</div>
+                            <div class="value" th:text="${totalTeams}">0</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Total Competitions</div>
+                            <div class="value" th:text="${totalCompetitions}">0</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Admin Actions Grid -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 24px;">
+                        
+                        <!-- User Management -->
+                        <a href="/admin/users" style="text-decoration: none;">
+                            <div style="padding: 20px; background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05)); border: 1px solid rgba(59,130,246,0.3); border-radius: 12px; cursor: pointer; transition: all 200ms;">
+                                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #60a5fa;">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg>
+                                    <h3 style="margin: 0; font-size: 1.1rem; color: var(--text);">User Management</h3>
+                                </div>
+                                <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">Manage user accounts, roles, and permissions</p>
+                            </div>
+                        </a>
+                        
+                        <!-- Team Management -->
+                        <a href="/admin/teams" style="text-decoration: none;">
+                            <div style="padding: 20px; background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(168,85,247,0.05)); border: 1px solid rgba(168,85,247,0.3); border-radius: 12px; cursor: pointer; transition: all 200ms;">
+                                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #a78bfa;">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg>
+                                    <h3 style="margin: 0; font-size: 1.1rem; color: var(--text);">Team Management</h3>
+                                </div>
+                                <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">Create, edit, and delete teams</p>
+                            </div>
+                        </a>
+                        
+                        <!-- Competition Management -->
+                        <a href="/admin/competitions" style="text-decoration: none;">
+                            <div style="padding: 20px; background: linear-gradient(135deg, rgba(236,72,153,0.15), rgba(236,72,153,0.05)); border: 1px solid rgba(236,72,153,0.3); border-radius: 12px; cursor: pointer; transition: all 200ms;">
+                                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #f472b6;">
+                                        <circle cx="12" cy="8" r="7"></circle>
+                                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                                    </svg>
+                                    <h3 style="margin: 0; font-size: 1.1rem; color: var(--text);">Competition Management</h3>
+                                </div>
+                                <p style="margin: 0; color: var(--muted); font-size: 0.9rem;">Manage competitions and tournaments</p>
+                            </div>
+                        </a>
+                        
+                    </div>
+                </div>
+                
+                <div class="footer">
+                    <span>Admin Panel - Full System Access</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

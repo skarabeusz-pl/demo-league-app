@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>News</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" role="region" aria-label="News">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Latest News</h1>
+                </header>
+
+                <p class="subtitle">Stay updated with the latest news and announcements.</p>
+
+                <div class="content">
+                    <div class="kpi" aria-label="News Stats">
+                        <div class="kpi-item">
+                            <div class="label">Articles</div>
+                            <div class="value">24</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Last Updated</div>
+                            <div class="value">Today</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Category</div>
+                            <div class="value">All</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a class="btn primary" href="/news/latest">View Latest</a>
+                    <a class="btn" href="/news/archive">Archive</a>
+                </div>
+
+                <div class="footer">
+                    <span>Check back regularly for new updates.</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

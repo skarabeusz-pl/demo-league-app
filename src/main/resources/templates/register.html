@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+
+<head>
+    <title>Register</title> 
+</head>
+<body>      
+
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" role="region" aria-label="Register">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Register</h1>   
+                </header>
+                <p class="subtitle">
+                    Create a new account to access all features.
+                </p>
+
+                <!-- Success/Error Messages -->
+                <div th:if="${successMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; color: #86efac;">
+                    <span th:text="${successMessage}">Success message</span>
+                </div>
+                <div th:if="${errorMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #fca5a5;">
+                    <span th:text="${errorMessage}">Error message</span>
+                </div>
+                
+                <!-- Registration Form -->
+                <div class="content">
+                    <form th:action="@{/register}" th:object="${user}" method="post" style="display: grid; gap: 16px;">
+                        
+                        <!-- Login Field -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label for="login" style="color: var(--muted); font-size: 0.9rem; font-weight: 500;">
+                                Login (Username) <span style="color: #f87171;">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="login" 
+                                th:field="*{login}" 
+                                required 
+                                placeholder="Enter your username"
+                                style="padding: 10px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); font-size: 1rem; transition: all 120ms;"
+                                onfocus="this.style.borderColor='var(--accent)'; this.style.background='rgba(255,255,255,0.08)';"
+                                onblur="this.style.borderColor='rgba(255,255,255,0.12)'; this.style.background='rgba(255,255,255,0.06)';"
+                            />
+                        </div>
+                        
+                        <!-- Email Field -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label for="email" style="color: var(--muted); font-size: 0.9rem; font-weight: 500;">
+                                E-mail <span style="color: #f87171;">*</span>
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                th:field="*{email}" 
+                                required 
+                                placeholder="your.email@example.com"
+                                style="padding: 10px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); font-size: 1rem; transition: all 120ms;"
+                                onfocus="this.style.borderColor='var(--accent)'; this.style.background='rgba(255,255,255,0.08)';"
+                                onblur="this.style.borderColor='rgba(255,255,255,0.12)'; this.style.background='rgba(255,255,255,0.06)';"
+                            />
+                        </div>
+                        
+                        <!-- Password Field -->
+                        <div style="display: flex; flex-direction: column; gap: 6px;">
+                            <label for="password" style="color: var(--muted); font-size: 0.9rem; font-weight: 500;">
+                                Password <span style="color: #f87171;">*</span>
+                            </label>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                th:field="*{password}" 
+                                required 
+                                placeholder="Enter a secure password"
+                                minlength="6"
+                                style="padding: 10px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); font-size: 1rem; transition: all 120ms;"
+                                onfocus="this.style.borderColor='var(--accent)'; this.style.background='rgba(255,255,255,0.08)';"
+                                onblur="this.style.borderColor='rgba(255,255,255,0.12)'; this.style.background='rgba(255,255,255,0.06)';"
+                            />
+                            <small style="color: var(--muted); font-size: 0.8rem;">Minimum 6 characters</small>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="actions" style="padding: 0; margin-top: 8px;">
+                            <button type="submit" class="btn primary" style="width: 100%;">
+                                Create Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="footer">
+                    <span>Already have an account? <a href="/login" style="color: var(--accent); text-decoration: none;">Login here</a></span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

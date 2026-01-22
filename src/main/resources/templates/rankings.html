@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Rankings</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" role="region" aria-label="Rankings">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Rankings</h1>
+                </header>
+
+                <p class="subtitle">View leaderboards and player rankings.</p>
+
+                <div class="content">
+                    <div class="kpi" aria-label="Ranking Stats">
+                        <div class="kpi-item">
+                            <div class="label">Total Players</div>
+                            <div class="value">5,678</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Your Rank</div>
+                            <div class="value">-</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Last Update</div>
+                            <div class="value">1h ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a class="btn primary" href="/rankings/global">Global Rankings</a>
+                    <a class="btn" href="/rankings/regional">Regional</a>
+                    <a class="btn" href="/rankings/my-stats">My Stats</a>
+                </div>
+
+                <div class="footer">
+                    <span>Rankings are updated hourly.</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

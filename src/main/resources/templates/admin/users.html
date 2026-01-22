@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+
+<head>
+    <title>User Management</title> 
+</head>
+<body>      
+
+    <div th:fragment="content">
+        <div class="center" style="max-width: 1200px;">
+            <section class="card" role="region" aria-label="User Management" style="max-width: 100%;">
+                <header class="header">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div class="logo" aria-hidden="true"></div>
+                            <h1>User Management</h1>
+                        </div>
+                        <a href="/admin" class="btn">Back to Dashboard</a>
+                    </div>
+                </header>
+                <p class="subtitle">
+                    Manage user accounts, roles, and permissions.
+                </p>
+                
+                <!-- Success/Error Messages -->
+                <div th:if="${successMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; color: #86efac;">
+                    <span th:text="${successMessage}">Success message</span>
+                </div>
+                <div th:if="${errorMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #fca5a5;">
+                    <span th:text="${errorMessage}">Error message</span>
+                </div>
+                
+                <!-- Users Table -->
+                <div class="content">
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid rgba(255,255,255,0.12);">
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">ID</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Username</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Email</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Role</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Team</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Position</th>
+                                    <th style="padding: 12px; text-align: center; color: var(--muted); font-weight: 600;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="user : ${users}" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 12px;" th:text="${user.id}">#1</td>
+                                    <td style="padding: 12px;" th:text="${user.login}">username</td>
+                                    <td style="padding: 12px; color: var(--muted); font-size: 0.9rem;" th:text="${user.email}">email@example.com</td>
+                                    <td style="padding: 12px;">
+                                        <form th:action="@{/admin/users/{id}/role(id=${user.id})}" method="post" style="display: inline;">
+                                            <select name="role" th:value="${user.role}" onchange="this.form.submit()" 
+                                                    style="padding: 6px 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; color: var(--text); cursor: pointer; font-size: 0.9rem;">
+                                                <option value="REGULAR" th:selected="${user.role.name() == 'REGULAR'}">Regular</option>
+                                                <option value="ADMIN" th:selected="${user.role.name() == 'ADMIN'}">Admin</option>
+                                                <option value="MODERATOR" th:selected="${user.role.name() == 'MODERATOR'}">Moderator</option>
+                                                <option value="NEWSMAN" th:selected="${user.role.name() == 'NEWSMAN'}">Newsman</option>
+                                                <option value="MANAGER" th:selected="${user.role.name() == 'MANAGER'}">Manager</option>
+                                                <option value="CO_MANAGER" th:selected="${user.role.name() == 'CO_MANAGER'}">Co-Manager</option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                    <td style="padding: 12px; color: var(--muted);" th:text="${user.team != null ? user.team.name : 'Free Agent'}">Free Agent</td>
+                                    <td style="padding: 12px; color: var(--muted);" th:text="${user.position != null and !user.position.isEmpty() ? user.position : '-'}">-</td>
+                                    <td style="padding: 12px; text-align: center;">
+                                        <form th:action="@{/admin/users/{id}/delete(id=${user.id})}" method="post" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                            <button type="submit" style="padding: 6px 12px; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 6px; color: #fca5a5; cursor: pointer; font-size: 0.85rem; transition: all 120ms;"
+                                                    onmouseover="this.style.background='rgba(239,68,68,0.3)'"
+                                                    onmouseout="this.style.background='rgba(239,68,68,0.2)'">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="footer">
+                    <span>Total Users: <strong th:text="${users.size()}">0</strong></span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

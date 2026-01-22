@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Competitions</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" role="region" aria-label="Competitions">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Competitions</h1>
+                </header>
+
+                <p class="subtitle">Browse and participate in ongoing competitions.</p>
+
+                <div class="content">
+                    <!-- Display competitions if available -->
+                    <div th:if="${competitions != null and !competitions.isEmpty()}">
+                        <div th:each="comp : ${competitions}" style="margin-bottom: 20px; padding: 15px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.04);">
+                            <div style="display: flex; align-items: center; gap: 15px;">
+                                <img th:if="${comp.logoUrl != null}" th:src="${comp.logoUrl}" alt="Competition Logo" style="width: 50px; height: 50px; border-radius: 8px;" />
+                                <div style="flex: 1;">
+                                    <h3 th:text="${comp.name}" style="margin: 0 0 5px 0;">Competition Name</h3>
+                                    <span th:text="${comp.type}" style="color: var(--muted); font-size: 0.9rem;">Type</span>
+                                </div>
+                            </div>
+                            <div th:if="${!comp.teams.isEmpty()}" style="margin-top: 10px;">
+                                <strong style="color: var(--muted); font-size: 0.85rem;">Teams:</strong>
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+                                    <span th:each="team : ${comp.teams}" 
+                                          th:text="${team.name}" 
+                                          style="padding: 4px 10px; background: rgba(59,130,246,0.2); border-radius: 6px; font-size: 0.85rem;">
+                                        Team Name
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Show message if no competitions -->
+                    <div th:if="${competitions == null or competitions.isEmpty()}" style="text-align: center; padding: 20px; color: var(--muted);">
+                        <p>No competitions available yet. Check back soon!</p>
+                    </div>
+                    
+                    <div class="kpi" aria-label="Competition Stats">
+                        <div class="kpi-item">
+                            <div class="label">Active</div>
+                            <div class="value" th:text="${competitions != null ? competitions.size() : 0}">0</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Participants</div>
+                            <div class="value">1,234</div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="label">Prize Pool</div>
+                            <div class="value">$10K</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a class="btn primary" href="/competitions/active">View Active</a>
+                    <a class="btn" href="/competitions/upcoming">Upcoming</a>
+                    <a class="btn" href="/competitions/past">Past Results</a>
+                </div>
+
+                <div class="footer">
+                    <span>Join competitions to test your skills.</span>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
