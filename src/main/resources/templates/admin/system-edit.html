@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Edit System</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" aria-label="Edit System" style="max-width: 600px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Edit System</h1>
+                </header>
+                <p class="subtitle" th:text="'Edit ' + ${system.name}">Edit system</p>
+                
+                <form method="post" th:action="@{/admin/systems/{id}/edit(id=${system.id})}" style="padding: 0 32px 28px;">
+                    <div style="display: grid; gap: 16px;">
+                        
+                        <div>
+                            <label for="name" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">System Name *</label>
+                            <input type="text" id="name" name="name" required 
+                                   th:value="${system.name}"
+                                   placeholder="e.g., Poland, England, Capgemini"
+                                   style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                        </div>
+                        
+                        <div>
+                            <label for="abbreviation" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Abbreviation *</label>
+                            <input type="text" id="abbreviation" name="abbreviation" required 
+                                   th:value="${system.abbreviation}"
+                                   placeholder="e.g., POL, ENG, CAP"
+                                   maxlength="10"
+                                   style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                        </div>
+                        
+                        <div>
+                            <label for="logoUrl" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Logo URL (Optional)</label>
+                            <input type="text" id="logoUrl" name="logoUrl" 
+                                   th:value="${system.logoUrl}"
+                                   placeholder="https://example.com/logo.png"
+                                   style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                        </div>
+                        
+                        <div>
+                            <label for="ownerId" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Owner *</label>
+                            <select id="ownerId" name="ownerId" required
+                                    style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                                <option value="">-- Select Owner --</option>
+                                <option th:each="user : ${users}" 
+                                        th:value="${user.id}" 
+                                        th:text="${user.login}"
+                                        th:selected="${user.id == system.owner.id}">User</option>
+                            </select>
+                            <small style="color: var(--muted); font-size: 0.8rem;">The user who will manage this system</small>
+                        </div>
+                        
+                    </div>
+                    
+                    <div style="display: flex; gap: 12px; margin-top: 24px;">
+                        <button type="submit" class="btn primary">Save Changes</button>
+                        <a href="/admin/systems" class="btn">Cancel</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

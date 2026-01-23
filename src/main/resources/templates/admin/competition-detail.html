@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Competition Details</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" aria-label="Competition Details" style="max-width: 900px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1 th:text="${competition.name}">Competition Name</h1>
+                </header>
+                <p class="subtitle">
+                    <span th:text="${competition.type}">LEAGUE</span> • 
+                    System: <span th:text="${competition.system.name}">System</span>
+                </p>
+                
+                <!-- Success/Error Messages -->
+                <div th:if="${success}" style="padding: 12px; margin: 0 32px 16px; background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; color: #86efac;">
+                    <span th:text="${success}">Success message</span>
+                </div>
+                
+                <div class="content">
+                    <!-- Competition Info -->
+                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 20px;">
+                        <h3 style="margin-bottom: 12px;">Competition Information</h3>
+                        <div style="display: grid; gap: 8px;">
+                            <div>
+                                <strong>Type:</strong> 
+                                <span th:text="${competition.type}">LEAGUE</span>
+                            </div>
+                            <div>
+                                <strong>System:</strong> 
+                                <span th:text="${competition.system.name}">System</span>
+                            </div>
+                            <div>
+                                <strong>Total Seasons:</strong> 
+                                <span th:text="${seasons.size()}">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Seasons List -->
+                    <div style="margin-top: 24px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <h3>Seasons</h3>
+                            <a th:href="@{/admin/seasons/create(competitionId=${competition.id})}" class="btn primary">+ Create Season</a>
+                        </div>
+                        
+                        <div th:if="${seasons.empty}" style="padding: 24px; text-align: center; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; color: var(--muted);">
+                            No seasons yet. Create the first season for this competition.
+                        </div>
+                        
+                        <div th:unless="${seasons.empty}" style="display: grid; gap: 12px;">
+                            <div th:each="season : ${seasons}" 
+                                 style="padding: 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;">
+                                <div style="display: flex; justify-content: space-between; align-items: start;">
+                                    <div>
+                                        <h4 style="margin: 0 0 4px 0;" th:text="${season.name}">Season 1</h4>
+                                        <small style="color: var(--muted);">
+                                            <span th:text="${#temporals.format(season.startDate, 'MMM dd, yyyy')}">Jan 1, 2026</span> - 
+                                            <span th:text="${#temporals.format(season.endDate, 'MMM dd, yyyy')}">Dec 31, 2026</span>
+                                        </small>
+                                        <div style="margin-top: 8px;">
+                                            <span style="padding: 4px 8px; background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.3); border-radius: 4px; font-size: 0.75rem;"
+                                                  th:text="${season.status}">DRAFT</span>
+                                            <span style="margin-left: 8px; color: var(--muted); font-size: 0.85rem;">
+                                                <span th:text="${season.divisions.size()}">0</span> division(s)
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <a th:href="@{/admin/seasons/{id}(id=${season.id})}" class="btn" style="padding: 6px 12px; font-size: 0.85rem;">View</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <a th:href="@{/admin/competitions/{id}/edit(id=${competition.id})}" class="btn primary">Edit Competition</a>
+                    <a href="/admin/competitions" class="btn">← Back to Competitions</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

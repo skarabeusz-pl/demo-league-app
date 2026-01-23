@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Create Competition</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" aria-label="Create Competition" style="max-width: 600px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Create New Competition</h1>
+                </header>
+                <p class="subtitle">Create a League, Ladder, or Tournament</p>
+                
+                <form method="post" th:action="@{/admin/competitions/create}" style="padding: 0 32px 28px;">
+                    <div style="display: grid; gap: 16px;">
+                        
+                        <div>
+                            <label for="systemId" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">System *</label>
+                            <select id="systemId" name="systemId" required
+                                    style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                                <option value="">-- Select System --</option>
+                                <option th:each="system : ${systems}" 
+                                        th:value="${system.id}" 
+                                        th:text="${system.name} + ' (' + ${system.abbreviation} + ')'"
+                                        th:selected="${selectedSystem != null && selectedSystem.id == system.id}">System</option>
+                            </select>
+                            <small style="color: var(--muted); font-size: 0.8rem;">The organizing system for this competition</small>
+                        </div>
+                        
+                        <div>
+                            <label for="name" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Competition Name *</label>
+                            <input type="text" id="name" name="name" required 
+                                   placeholder="e.g., Competitive League, Fun Tournament"
+                                   style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                        </div>
+                        
+                        <div>
+                            <label for="shortName" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Short Name (Optional)</label>
+                            <input type="text" id="shortName" name="shortName" 
+                                   placeholder="e.g., CL, FT"
+                                   maxlength="10"
+                                   style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                        </div>
+                        
+                        <div>
+                            <label for="type" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Competition Type *</label>
+                            <select id="type" name="type" required
+                                    style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                                <option value="">-- Select Type --</option>
+                                <option th:each="compType : ${competitionTypes}" 
+                                        th:value="${compType}" 
+                                        th:text="${compType}">Type</option>
+                            </select>
+                            <small style="color: var(--muted); font-size: 0.8rem;">League: Multiple seasons with divisions | Ladder: Ranking system | Tournament: Elimination</small>
+                        </div>
+                        
+                        <div>
+                            <label for="logoUrl" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Logo URL (Optional)</label>
+                            <input type="text" id="logoUrl" name="logoUrl" 
+                                   placeholder="https://example.com/logo.png"
+                                   style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                        </div>
+                        
+                    </div>
+                    
+                    <div style="display: flex; gap: 12px; margin-top: 24px;">
+                        <button type="submit" class="btn primary">Create Competition</button>
+                        <a href="/admin/competitions" class="btn">Cancel</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

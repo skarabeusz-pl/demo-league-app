@@ -19,7 +19,7 @@ public class Team {
     private String logoUrl;
     
     @ManyToMany(mappedBy = "teams")
-    private List<Competition> competitions = new ArrayList<>();
+    private List<Division> divisions = new ArrayList<>();
     
     // Constructors
     public Team() {
@@ -55,11 +55,11 @@ public class Team {
         this.logoUrl = logoUrl;
     }
     
-    public List<Competition> getCompetitions() {
-        return competitions;
+    public List<Division> getDivisions() {
+        return divisions;
     }
     
-    public void setCompetitions(List<Competition> competitions) {
-        this.competitions = competitions;
+    public void setDivisions(List<Division> divisions) {
+        this.divisions = divisions;
     }
 }

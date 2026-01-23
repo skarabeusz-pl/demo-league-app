@@ -211,6 +211,12 @@
             <a href="/profile" th:classappend="${activePage == 'profile'} ? 'active' : ''">Profile</a>
             <a href="/logout">Logout</a>
         </span>
+        
+        <!-- Show Admin button only for ADMIN users -->
+        <span th:if="${session.loggedInUser != null && session.loggedInUser.role.name() == 'ADMIN'}">
+            <a href="/admin" th:classappend="${activePage == 'admin' || activePage == 'systems' || activePage == 'competitions' || activePage == 'seasons'} ? 'active' : ''" 
+               style="margin-left: auto; background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.3);">Admin</a>
+        </span>
     </nav>
 
     <div class="container">

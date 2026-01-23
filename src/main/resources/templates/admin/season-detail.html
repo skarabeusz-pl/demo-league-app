@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Season Details</title>
+    <style>
+        .status-draft { background: rgba(107,114,128,0.2); border: 1px solid rgba(107,114,128,0.3); color: #d1d5db; }
+        .status-open { background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); color: #86efac; }
+        .status-closed { background: rgba(245,158,11,0.2); border: 1px solid rgba(245,158,11,0.3); color: #fcd34d; }
+        .status-progress { background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.3); color: #93c5fd; }
+        .status-completed { background: rgba(139,92,246,0.2); border: 1px solid rgba(139,92,246,0.3); color: #c4b5fd; }
+        .status-archived { background: rgba(75,85,99,0.2); border: 1px solid rgba(75,85,99,0.3); color: #9ca3af; }
+    </style>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" aria-label="Season Details" style="max-width: 900px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1 th:text="${season.name}">Season Name</h1>
+                </header>
+                <p class="subtitle">
+                    Competition: <span th:text="${season.competition.name}">Competition</span> • 
+                    Season <span th:text="${season.seasonNumber}">#1</span>
+                </p>
+                
+                <!-- Success/Error Messages -->
+                <div th:if="${success}" style="padding: 12px; margin: 0 32px 16px; background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; color: #86efac;">
+                    <span th:text="${success}">Success message</span>
+                </div>
+                
+                <div class="content">
+                    <!-- Season Info -->
+                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 20px; margin-bottom: 24px;">
+                        <h3 style="margin-bottom: 16px;">Season Information</h3>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;">
+                            <div>
+                                <strong>Status:</strong> 
+                                <span th:classappend="${season.status.name() == 'DRAFT' ? 'status-draft' : 
+                                                        season.status.name() == 'REGISTRATION_OPEN' ? 'status-open' :
+                                                        season.status.name() == 'REGISTRATION_CLOSED' ? 'status-closed' :
+                                                        season.status.name() == 'IN_PROGRESS' ? 'status-progress' :
+                                                        season.status.name() == 'COMPLETED' ? 'status-completed' : 'status-archived'}"
+                                      style="padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; margin-left: 8px; font-weight: 500;"
+                                      th:text="${season.status}">DRAFT</span>
+                            </div>
+                            <div>
+                                <strong>Registration Type:</strong> 
+                                <span th:text="${season.isOpen ? 'Open to All' : 'Invitation Only'}">Open to All</span>
+                            </div>
+                            <div>
+                                <strong>Season Period:</strong><br/>
+                                <small th:text="${#temporals.format(season.startDate, 'MMM dd, yyyy')}">Jan 1, 2026</small> - 
+                                <small th:text="${#temporals.format(season.endDate, 'MMM dd, yyyy')}">Dec 31, 2026</small>
+                            </div>
+                            <div>
+                                <strong>Registration Period:</strong><br/>
+                                <small th:text="${#temporals.format(season.registrationStartDate, 'MMM dd, yyyy')}">Jan 1, 2026</small> - 
+                                <small th:text="${#temporals.format(season.registrationEndDate, 'MMM dd, yyyy')}">Jan 15, 2026</small>
+                            </div>
+                            <div>
+                                <strong>Matches per Opponent:</strong> 
+                                <span th:text="${season.matchesPerOpponent}">2</span>
+                            </div>
+                            <div>
+                                <strong>Total Divisions:</strong> 
+                                <span th:text="${season.divisions.size()}">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Divisions -->
+                    <div>
+                        <h3 style="margin-bottom: 12px;">Divisions</h3>
+                        
+                        <div th:if="${season.divisions.empty}" style="padding: 24px; text-align: center; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; color: var(--muted);">
+                            No divisions configured.
+                        </div>
+                        
+                        <div th:unless="${season.divisions.empty}" style="display: grid; gap: 12px;">
+                            <div th:each="division : ${season.divisions}" 
+                                 style="padding: 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;">
+                                <div style="display: flex; justify-content: space-between; align-items: start;">
+                                    <div style="flex: 1;">
+                                        <h4 style="margin: 0 0 8px 0;" th:text="${division.name}">Division 1</h4>
+                                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; font-size: 0.9rem;">
+                                            <div>
+                                                <span style="color: var(--muted);">Max Teams:</span>
+                                                <strong th:text="${division.maxTeams}">16</strong>
+                                            </div>
+                                            <div>
+                                                <span style="color: var(--muted);">Current Teams:</span>
+                                                <strong th:text="${division.teams.size()}">0</strong>
+                                            </div>
+                                            <div>
+                                                <span style="color: var(--muted);">Promoted:</span>
+                                                <strong th:text="${division.teamsPromoted}">0</strong>
+                                            </div>
+                                            <div>
+                                                <span style="color: var(--muted);">Relegated:</span>
+                                                <strong th:text="${division.teamsRelegated}">0</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <a class="btn primary" th:href="@{/admin/seasons/{id}/edit(id=${season.id})}">Edit Season</a>
+                    
+                    <!-- Archive button - only for COMPLETED seasons -->
+                    <form th:if="${season.status.name() == 'COMPLETED'}" 
+                          method="post" 
+                          th:action="@{/admin/seasons/{id}/archive(id=${season.id})}"
+                          style="display: inline;"
+                          onsubmit="return confirm('Are you sure you want to archive this season? This action cannot be undone.');">
+                        <button type="submit" class="btn" style="background: rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.3);">
+                            Archive Season
+                        </button>
+                    </form>
+                    
+                    <a class="btn" th:href="@{/admin/competitions/{id}(id=${season.competition.id})}">← Back to Competition</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>System Management</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" aria-label="System Management" style="max-width: 1000px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>System Management</h1>
+                </header>
+                <p class="subtitle">Manage organizer systems (Poland, England, Companies, etc.)</p>
+                
+                <!-- Success/Error Messages -->
+                <div th:if="${success}" style="padding: 12px; margin: 0 32px 16px; background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; color: #86efac;">
+                    <span th:text="${success}">Success message</span>
+                </div>
+                <div th:if="${error}" style="padding: 12px; margin: 0 32px 16px; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #fca5a5;">
+                    <span th:text="${error}">Error message</span>
+                </div>
+                
+                <div class="content">
+                    <!-- Create New System Button -->
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+                        <a href="/admin/systems/create" class="btn primary">+ Create New System</a>
+                    </div>
+                    
+                    <!-- Systems Table -->
+                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead style="background: rgba(255,255,255,0.06);">
+                                <tr>
+                                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08);">Name</th>
+                                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08);">Abbr.</th>
+                                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08);">Owner</th>
+                                    <th style="padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08);">Competitions</th>
+                                    <th style="padding: 12px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.08);">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:if="${systems.empty}">
+                                    <td colspan="5" style="padding: 24px; text-align: center; color: var(--muted);">
+                                        No systems found. Create your first system to get started.
+                                    </td>
+                                </tr>
+                                <tr th:each="system : ${systems}" style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                                    <td style="padding: 12px;">
+                                        <a th:href="@{/admin/systems/{id}(id=${system.id})}" style="color: var(--accent); text-decoration: none;" th:text="${system.name}">System Name</a>
+                                    </td>
+                                    <td style="padding: 12px; color: var(--muted);" th:text="${system.abbreviation}">ABC</td>
+                                    <td style="padding: 12px; color: var(--muted);" th:text="${system.owner.login}">Owner</td>
+                                    <td style="padding: 12px; color: var(--muted);" th:text="${system.competitions.size()}">0</td>
+                                    <td style="padding: 12px; text-align: right;">
+                                        <a th:href="@{/admin/systems/{id}(id=${system.id})}" class="btn" style="padding: 6px 12px; font-size: 0.85rem; margin-right: 4px;">View</a>
+                                        <a th:href="@{/admin/systems/{id}/edit(id=${system.id})}" class="btn" style="padding: 6px 12px; font-size: 0.85rem;">Edit</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <a class="btn" href="/admin">← Back to Dashboard</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

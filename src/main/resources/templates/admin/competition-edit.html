@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Edit Competition</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" aria-label="Edit Competition" style="max-width: 600px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Edit Competition</h1>
+                </header>
+                <p class="subtitle" th:text="'Edit ' + ${competition.name}">Edit competition</p>
+                
+                <form method="post" th:action="@{/admin/competitions/{id}/edit(id=${competition.id})}" style="padding: 0 32px 28px;">
+                    <div style="display: grid; gap: 16px;">
+                        
+                        <div>
+                            <div style="display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.9rem;">System</div>
+                            <div style="padding: 10px 12px; background: rgba(255,255,255,0.04); border-radius: 8px;">
+                                <span th:text="${competition.system.name}">System</span>
+                            </div>
+                            <small style="color: var(--muted); font-size: 0.8rem;">System cannot be changed after creation</small>
+                        </div>
+                        
+                        <div>
+                            <div style="display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.9rem;">Type</div>
+                            <div style="padding: 10px 12px; background: rgba(255,255,255,0.04); border-radius: 8px;">
+                                <span th:text="${competition.type}">LEAGUE</span>
+                            </div>
+                            <small style="color: var(--muted); font-size: 0.8rem;">Type cannot be changed after creation</small>
+                        </div>
+                        
+                        <div>
+                            <label for="name" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Competition Name *</label>
+                            <input type="text" id="name" name="name" required 
+                                   th:value="${competition.name}"
+                                   placeholder="e.g., Competitive League"
+                                   style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                        </div>
+                        
+                        <div>
+                            <label for="shortName" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Short Name (Optional)</label>
+                            <input type="text" id="shortName" name="shortName" 
+                                   th:value="${competition.shortName}"
+                                   placeholder="e.g., CL"
+                                   maxlength="10"
+                                   style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                        </div>
+                        
+                        <div>
+                            <label for="logoUrl" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Logo URL (Optional)</label>
+                            <input type="text" id="logoUrl" name="logoUrl" 
+                                   th:value="${competition.logoUrl}"
+                                   placeholder="https://example.com/logo.png"
+                                   style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                        </div>
+                        
+                    </div>
+                    
+                    <div style="display: flex; gap: 12px; margin-top: 24px;">
+                        <button type="submit" class="btn primary">Save Changes</button>
+                        <a th:href="@{/admin/competitions/{id}(id=${competition.id})}" class="btn">Cancel</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

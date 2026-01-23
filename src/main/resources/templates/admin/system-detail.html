@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>System Details</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" aria-label="System Details" style="max-width: 900px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1 th:text="${system.name}">System Name</h1>
+                </header>
+                <p class="subtitle">
+                    <span th:text="${system.abbreviation}">ABC</span> • 
+                    Owner: <span th:text="${system.owner.login}">Owner</span>
+                </p>
+                
+                <div class="content">
+                    <!-- System Info -->
+                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 20px;">
+                        <h3 style="margin-bottom: 12px;">System Information</h3>
+                        <div style="display: grid; gap: 8px;">
+                            <div>
+                                <strong>Abbreviation:</strong> 
+                                <span th:text="${system.abbreviation}">ABC</span>
+                            </div>
+                            <div>
+                                <strong>Owner:</strong> 
+                                <span th:text="${system.owner.login}">Owner</span>
+                            </div>
+                            <div>
+                                <strong>Total Competitions:</strong> 
+                                <span th:text="${system.competitions.size()}">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Competitions List -->
+                    <div style="margin-top: 24px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <h3>Competitions</h3>
+                            <a th:href="@{/admin/competitions/create(systemId=${system.id})}" class="btn primary">+ Create Competition</a>
+                        </div>
+                        
+                        <div th:if="${system.competitions.empty}" style="padding: 24px; text-align: center; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; color: var(--muted);">
+                            No competitions yet. Create the first competition for this system.
+                        </div>
+                        
+                        <div th:unless="${system.competitions.empty}" style="display: grid; gap: 12px;">
+                            <div th:each="competition : ${system.competitions}" 
+                                 style="padding: 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4 style="margin: 0 0 4px 0;" th:text="${competition.name}">Competition Name</h4>
+                                    <small style="color: var(--muted);">
+                                        <span th:text="${competition.type}">LEAGUE</span> • 
+                                        <span th:text="${competition.seasons.size()}">0</span> season(s)
+                                    </small>
+                                </div>
+                                <a th:href="@{/admin/competitions/{id}(id=${competition.id})}" class="btn">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <a th:href="@{/admin/systems/{id}/edit(id=${system.id})}" class="btn primary">Edit System</a>
+                    <a href="/admin/systems" class="btn">← Back to Systems</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

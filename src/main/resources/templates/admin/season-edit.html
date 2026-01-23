@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Edit Season</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" aria-label="Edit Season" style="max-width: 900px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Edit Season</h1>
+                </header>
+                <p class="subtitle">
+                    <span th:text="${season.competition.name}">Competition</span> • 
+                    Season <span th:text="${season.seasonNumber}">#1</span>
+                </p>
+                
+                <div th:if="${error}" style="padding: 12px; margin: 0 32px 16px; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #fca5a5;">
+                    <span th:text="${error}">Error message</span>
+                </div>
+                
+                <form method="post" th:action="@{/admin/seasons/{id}/edit(id=${season.id})}" style="padding: 0 32px 28px;" id="seasonForm">
+                    
+                    <div style="display: grid; gap: 24px;">
+                        
+                        <!-- Basic Information -->
+                        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 20px;">
+                            <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Season Information</h3>
+                            
+                            <div style="display: grid; gap: 16px;">
+                                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px;">
+                                    <div>
+                                        <label for="name" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Season Name *</label>
+                                        <input type="text" id="name" name="name" required 
+                                               th:value="${season.name}"
+                                               placeholder="e.g., Season 1, Winter 2026"
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="shortName" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Short Name</label>
+                                        <input type="text" id="shortName" name="shortName" 
+                                               th:value="${season.shortName}"
+                                               placeholder="e.g., S1, W26"
+                                               maxlength="10"
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                    <div>
+                                        <label for="registrationStartDate" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Registration Start *</label>
+                                        <input type="date" id="registrationStartDate" name="registrationStartDate" required 
+                                               th:value="${season.registrationStartDate}"
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="registrationEndDate" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Registration End *</label>
+                                        <input type="date" id="registrationEndDate" name="registrationEndDate" required 
+                                               th:value="${season.registrationEndDate}"
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                        <small style="color: var(--muted); font-size: 0.8rem;">Must end before season starts</small>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                    <div>
+                                        <label for="startDate" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Season Start Date *</label>
+                                        <input type="date" id="startDate" name="startDate" required 
+                                               th:value="${season.startDate}"
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="endDate" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Season End Date *</label>
+                                        <input type="date" id="endDate" name="endDate" required 
+                                               th:value="${season.endDate}"
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                    <div>
+                                        <label for="matchesPerOpponent" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Matches per Opponent *</label>
+                                        <input type="number" id="matchesPerOpponent" name="matchesPerOpponent" required 
+                                               th:value="${season.matchesPerOpponent}"
+                                               min="1" max="4"
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                        <small style="color: var(--muted); font-size: 0.8rem;">Usually 2 (home & away)</small>
+                                    </div>
+                                    
+                                    <fieldset style="border: none; padding: 0; margin: 0;">
+                                        <legend style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem; padding: 0;">Registration Type</legend>
+                                        <div style="display: flex; gap: 16px; padding: 10px 0;">
+                                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                                <input type="radio" name="isOpen" value="true" th:checked="${season.isOpen}" style="cursor: pointer;" />
+                                                <span>Open</span>
+                                            </label>
+                                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                                <input type="radio" name="isOpen" value="false" th:checked="${!season.isOpen}" style="cursor: pointer;" />
+                                                <span>Invitation Only</span>
+                                            </label>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Divisions (Read-only display) -->
+                        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 20px;">
+                            <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Divisions</h3>
+                            <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 12px;">Divisions cannot be edited after season creation. Manage team assignments in the season details page.</p>
+                            
+                            <div th:if="${season.divisions.empty}" style="padding: 24px; text-align: center; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; color: var(--muted);">
+                                No divisions configured.
+                            </div>
+                            
+                            <div th:unless="${season.divisions.empty}" style="display: grid; gap: 8px;">
+                                <div th:each="division : ${season.divisions}" 
+                                     style="padding: 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; font-size: 0.9rem;">
+                                    <strong th:text="${division.name}">Division 1</strong>
+                                    <span style="color: var(--muted); margin-left: 8px;">
+                                        Max: <span th:text="${division.maxTeams}">16</span> teams
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 24px; display: flex; gap: 12px;">
+                        <button type="submit" class="btn primary">Update Season</button>
+                        <a th:href="@{/admin/seasons/{id}(id=${season.id})}" class="btn">Cancel</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+        
+        <script>
+            // Date validation
+            function validateDates() {
+                const registrationStart = document.getElementById('registrationStartDate').value;
+                const registrationEnd = document.getElementById('registrationEndDate').value;
+                const seasonStart = document.getElementById('startDate').value;
+                const seasonEnd = document.getElementById('endDate').value;
+                
+                if (registrationStart && registrationEnd && registrationStart > registrationEnd) {
+                    alert('Registration start date must be before registration end date');
+                    return false;
+                }
+                
+                if (registrationEnd && seasonStart && registrationEnd >= seasonStart) {
+                    alert('Registration must end before the season starts');
+                    return false;
+                }
+                
+                if (seasonStart && seasonEnd && seasonStart > seasonEnd) {
+                    alert('Season start date must be before season end date');
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            // Add validation on form submit
+            document.getElementById('seasonForm').addEventListener('submit', function(e) {
+                if (!validateDates()) {
+                    e.preventDefault();
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Create Season</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" aria-label="Create Season" style="max-width: 800px;">
+                <header class="header">
+                    <div class="logo" aria-hidden="true"></div>
+                    <h1>Create New Season</h1>
+                </header>
+                <p class="subtitle">
+                    Competition: <span th:text="${competition.name}">Competition Name</span> 
+                    (<span th:text="${competition.system.name}">System</span>)
+                </p>
+                
+                <!-- Success/Error Messages -->
+                <div th:if="${error}" style="padding: 12px; margin: 0 32px 16px; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #fca5a5;">
+                    <span th:text="${error}">Error message</span>
+                </div>
+                
+                <form method="post" th:action="@{/admin/seasons/create}" style="padding: 0 32px 28px;" id="seasonForm">
+                    <input type="hidden" name="competitionId" th:value="${competition.id}" />
+                    
+                    <div style="display: grid; gap: 24px;">
+                        
+                        <!-- Basic Information -->
+                        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 20px;">
+                            <h3 style="margin-bottom: 16px; font-size: 1.1rem;">Season Information</h3>
+                            
+                            <div style="display: grid; gap: 16px;">
+                                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px;">
+                                    <div>
+                                        <label for="name" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Season Name *</label>
+                                        <input type="text" id="name" name="name" required 
+                                               placeholder="e.g., Season 1, Winter 2026"
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="shortName" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Short Name</label>
+                                        <input type="text" id="shortName" name="shortName" 
+                                               placeholder="e.g., S1, W26"
+                                               maxlength="10"
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                    <div>
+                                        <label for="registrationStartDate" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Registration Start *</label>
+                                        <input type="date" id="registrationStartDate" name="registrationStartDate" required 
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="registrationEndDate" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Registration End *</label>
+                                        <input type="date" id="registrationEndDate" name="registrationEndDate" required 
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                        <small style="color: var(--muted); font-size: 0.8rem;">Must end before season starts</small>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                    <div>
+                                        <label for="startDate" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Season Start Date *</label>
+                                        <input type="date" id="startDate" name="startDate" required 
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="endDate" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Season End Date *</label>
+                                        <input type="date" id="endDate" name="endDate" required 
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                    </div>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                    <div>
+                                        <label for="matchesPerOpponent" style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem;">Matches per Opponent *</label>
+                                        <input type="number" id="matchesPerOpponent" name="matchesPerOpponent" required 
+                                               value="2" min="1" max="4"
+                                               style="width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);" />
+                                        <small style="color: var(--muted); font-size: 0.8rem;">Usually 2 (home & away)</small>
+                                    </div>
+                                    
+                                    <fieldset style="border: none; padding: 0; margin: 0;">
+                                        <legend style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.9rem; padding: 0;">Registration Type</legend>
+                                        <div style="display: flex; gap: 16px; padding: 10px 0;">
+                                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                                <input type="radio" name="isOpen" value="true" checked style="cursor: pointer;" />
+                                                <span>Open</span>
+                                            </label>
+                                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                                <input type="radio" name="isOpen" value="false" style="cursor: pointer;" />
+                                                <span>Invitation Only</span>
+                                            </label>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Divisions Configuration -->
+                        <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 20px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                                <h3 style="font-size: 1.1rem; margin: 0;">Divisions</h3>
+                                <button type="button" onclick="addDivision()" class="btn" style="padding: 6px 12px; font-size: 0.85rem;">+ Add Division</button>
+                            </div>
+                            
+                            <div id="divisionsContainer">
+                                <!-- Initial division will be added by JavaScript -->
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div style="display: flex; gap: 12px; margin-top: 24px;">
+                        <button type="submit" class="btn primary">Create Season</button>
+                        <a th:href="@{/admin/competitions/{id}(id=${competition.id})}" class="btn">Cancel</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+        
+        <script>
+            function addDivision() {
+                const container = document.getElementById('divisionsContainer');
+                const currentDivisionCount = container.querySelectorAll('.division-item').length + 1;
+                
+                const divisionHtml = 
+                    '<div class="division-item" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 16px; margin-bottom: 12px;">' +
+                        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">' +
+                            '<h4 style="margin: 0; font-size: 1rem;">Division ' + currentDivisionCount + '</h4>' +
+                            '<button type="button" onclick="removeDivision(this)" class="btn" style="padding: 4px 8px; font-size: 0.8rem; background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.3);">Remove</button>' +
+                        '</div>' +
+                        '<input type="hidden" name="divisionNumber[]" value="' + currentDivisionCount + '" />' +
+                        '<div style="display: grid; gap: 12px;">' +
+                            '<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px;">' +
+                                '<div>' +
+                                    '<label style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.85rem;">Division Name *</label>' +
+                                    '<input type="text" name="divisionName[]" required placeholder="e.g., Division ' + currentDivisionCount + ', Premier Division" style="width: 100%; padding: 8px 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; color: var(--text); font-size: 0.9rem;" />' +
+                                '</div>' +
+                                '<div>' +
+                                    '<label style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.85rem;">Short Name</label>' +
+                                    '<input type="text" name="divisionShortName[]" placeholder="D' + currentDivisionCount + '" maxlength="10" style="width: 100%; padding: 8px 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; color: var(--text); font-size: 0.9rem;" />' +
+                                '</div>' +
+                            '</div>' +
+                            '<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">' +
+                                '<div>' +
+                                    '<label style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.85rem;">Max Teams *</label>' +
+                                    '<input type="number" name="divisionMaxTeams[]" required value="16" min="2" max="24" style="width: 100%; padding: 8px 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; color: var(--text); font-size: 0.9rem;" />' +
+                                '</div>' +
+                                '<div>' +
+                                    '<label style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.85rem;">Promoted</label>' +
+                                    '<input type="number" name="divisionTeamsPromoted[]" value="0" min="0" max="6" style="width: 100%; padding: 8px 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; color: var(--text); font-size: 0.9rem;" />' +
+                                '</div>' +
+                                '<div>' +
+                                    '<label style="display: block; margin-bottom: 6px; color: var(--text); font-size: 0.85rem;">Relegated</label>' +
+                                    '<input type="number" name="divisionTeamsRelegated[]" value="0" min="0" max="6" style="width: 100%; padding: 8px 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; color: var(--text); font-size: 0.9rem;" />' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                
+                container.insertAdjacentHTML('beforeend', divisionHtml);
+            }
+            
+            function removeDivision(button) {
+                const divisionItem = button.closest('.division-item');
+                divisionItem.remove();
+                renumberDivisions();
+            }
+            
+            function renumberDivisions() {
+                const container = document.getElementById('divisionsContainer');
+                const divisions = container.querySelectorAll('.division-item');
+                
+                divisions.forEach(function(div, index) {
+                    const divisionNumber = index + 1;
+                    
+                    // Update heading
+                    const heading = div.querySelector('h4');
+                    heading.textContent = 'Division ' + divisionNumber;
+                    
+                    // Update hidden input value
+                    const hiddenInput = div.querySelector('input[name="divisionNumber[]"]');
+                    hiddenInput.value = divisionNumber;
+                    
+                    // Update placeholders
+                    const nameInput = div.querySelector('input[name="divisionName[]"]');
+                    nameInput.placeholder = 'e.g., Division ' + divisionNumber + ', Premier Division';
+                    
+                    const shortNameInput = div.querySelector('input[name="divisionShortName[]"]');
+                    if (!shortNameInput.value) {
+                        shortNameInput.placeholder = 'D' + divisionNumber;
+                    }
+                });
+            }
+            
+            // Date validation
+            function validateDates() {
+                const registrationStart = document.getElementById('registrationStartDate').value;
+                const registrationEnd = document.getElementById('registrationEndDate').value;
+                const seasonStart = document.getElementById('startDate').value;
+                const seasonEnd = document.getElementById('endDate').value;
+                
+                if (registrationStart && registrationEnd && registrationStart > registrationEnd) {
+                    alert('Registration start date must be before registration end date');
+                    return false;
+                }
+                
+                if (registrationEnd && seasonStart && registrationEnd >= seasonStart) {
+                    alert('Registration must end before the season starts');
+                    return false;
+                }
+                
+                if (seasonStart && seasonEnd && seasonStart > seasonEnd) {
+                    alert('Season start date must be before season end date');
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            // Add validation on form submit
+            document.getElementById('seasonForm').addEventListener('submit', function(e) {
+                if (!validateDates()) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Add first division on page load
+            window.addEventListener('DOMContentLoaded', function() {
+                addDivision();
+            });
+        </script>
+    </div>
+</body>
+</html>

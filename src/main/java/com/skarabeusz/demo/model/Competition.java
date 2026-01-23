@@ -1,6 +1,7 @@
 package com.skarabeusz.demo.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,31 +13,49 @@ public class Competition {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
+    @ManyToOne
+    @JoinColumn(name = "system_id", nullable = false)
+    private CompetitionSystem system;
+    
     @Column(nullable = false)
     private String name;
     
+    private String shortName;
+    
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private String type;  // e.g., "League", "Tournament", "Cup"
+    private CompetitionType type;  // LEAGUE, LADDER, TOURNAMENT
     
     @Column(name = "logo_url")
     private String logoUrl;
     
-    @ManyToMany
-    @JoinTable(
-        name = "competition_teams",
-        joinColumns = @JoinColumn(name = "competition_id"),
-        inverseJoinColumns = @JoinColumn(name = "team_id")
-    )
-    private List<Team> teams = new ArrayList<>();
+    @OneToMany(mappedBy = "competition", cascade = CascadeType.ALL)
+    private List<Season> seasons = new ArrayList<>();
+    
+    @Column(nullable = false)
+    private LocalDateTime createdAt;
+    
+    private LocalDateTime updatedAt;
+    
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+    
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
     
     // Constructors
     public Competition() {
     }
     
-    public Competition(String name, String type, String logoUrl) {
+    public Competition(CompetitionSystem system, String name, CompetitionType type) {
+        this.system = system;
         this.name = name;
         this.type = type;
-        this.logoUrl = logoUrl;
     }
     
     // Getters and Setters
@@ -48,6 +67,14 @@ public class Competition {
         this.id = id;
     }
     
+    public CompetitionSystem getSystem() {
+        return system;
+    }
+    
+    public void setSystem(CompetitionSystem system) {
+        this.system = system;
+    }
+    
     public String getName() {
         return name;
     }
@@ -56,11 +83,19 @@ public class Competition {
         this.name = name;
     }
     
-    public String getType() {
+    public String getShortName() {
+        return shortName;
+    }
+    
+    public void setShortName(String shortName) {
+        this.shortName = shortName;
+    }
+    
+    public CompetitionType getType() {
         return type;
     }
     
-    public void setType(String type) {
+    public void setType(CompetitionType type) {
         this.type = type;
     }
     
@@ -72,21 +107,27 @@ public class Competition {
         this.logoUrl = logoUrl;
     }
     
-    public List<Team> getTeams() {
-        return teams;
+    public List<Season> getSeasons() {
+        return seasons;
     }
     
-    public void setTeams(List<Team> teams) {
-        this.teams = teams;
+    public void setSeasons(List<Season> seasons) {
+        this.seasons = seasons;
     }
     
-    public void addTeam(Team team) {
-        this.teams.add(team);
-        team.getCompetitions().add(this);
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
     
-    public void removeTeam(Team team) {
-        this.teams.remove(team);
-        team.getCompetitions().remove(this);
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+    
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+    
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }
