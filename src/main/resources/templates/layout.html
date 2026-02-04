@@ -51,6 +51,64 @@
             background: var(--accent);
         }
         
+        /* Dropdown styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .dropdown-toggle {
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: background 120ms;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .dropdown-toggle:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .dropdown-toggle.active {
+            background: var(--accent);
+        }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 0.5rem;
+            background: rgba(17,24,39,0.98);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 8px;
+            min-width: 180px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 0;
+            transition: background 120ms;
+        }
+        .dropdown-menu a:hover {
+            background: rgba(59,130,246,0.2);
+        }
+        .dropdown-menu a:first-child {
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+        .dropdown-menu a:last-child {
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+        
         /* Layout styles */
         .container {
             display: flex;
@@ -197,6 +255,21 @@
         <a href="/main" th:classappend="${activePage == 'main'} ? 'active' : ''">Home</a>
         <a href="/news" th:classappend="${activePage == 'news'} ? 'active' : ''">News</a>
         <a href="/competitions" th:classappend="${activePage == 'competitions'} ? 'active' : ''">Competitions</a>
+        
+        <!-- Database Dropdown -->
+        <div class="dropdown">
+            <span class="dropdown-toggle" th:classappend="${activePage == 'database'} ? 'active' : ''">
+                Database
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </span>
+            <div class="dropdown-menu">
+                <a href="/database/players">Players</a>
+                <a href="/database/teams">Teams</a>
+            </div>
+        </div>
+        
         <a href="/rankings" th:classappend="${activePage == 'rankings'} ? 'active' : ''">Rankings</a>
         <a href="/contact" th:classappend="${activePage == 'contact'} ? 'active' : ''">Contact</a>
         
@@ -209,12 +282,13 @@
         <!-- Show Profile/Logout only if logged in -->
         <span th:if="${session.loggedInUser != null}">
             <a href="/profile" th:classappend="${activePage == 'profile'} ? 'active' : ''">Profile</a>
+            <a href="/my-team" th:classappend="${activePage == 'my-team'} ? 'active' : ''">My Team</a>
             <a href="/logout">Logout</a>
         </span>
         
         <!-- Show Admin button only for ADMIN users -->
         <span th:if="${session.loggedInUser != null && session.loggedInUser.role.name() == 'ADMIN'}">
-            <a href="/admin" th:classappend="${activePage == 'admin' || activePage == 'systems' || activePage == 'competitions' || activePage == 'seasons'} ? 'active' : ''" 
+            <a href="/admin" th:classappend="${activePage == 'admin' || activePage == 'systems' || activePage == 'competitions' || activePage == 'seasons' || activePage == 'teams'} ? 'active' : ''" 
                style="margin-left: auto; background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.3);">Admin</a>
         </span>
     </nav>

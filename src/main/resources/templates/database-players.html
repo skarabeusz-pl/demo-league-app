@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Players Database</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" style="max-width: 1200px;" aria-label="Players Database">
+                <header class="header">
+                    <h1>Players Database</h1>
+                </header>
+                
+                <!-- Search Bar -->
+                <div class="content" style="padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
+                    <form method="get" action="/database/players" style="display: flex; gap: 1rem;">
+                        <input type="text" name="search" th:value="${search}" placeholder="Search by username or email..." 
+                               style="flex: 1; padding: 0.75rem 1rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); font-size: 1rem;">
+                        <button type="submit" class="btn primary" style="padding: 0.75rem 1.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 0.5rem;">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            Search
+                        </button>
+                        <a th:if="${search}" href="/database/players" class="btn" style="padding: 0.75rem 1rem;">Clear</a>
+                    </form>
+                </div>
+                
+                <!-- Players List -->
+                <div class="content">
+                    <div th:if="${players != null && !players.isEmpty()}">
+                        <p style="color: var(--muted); margin-bottom: 1rem;">
+                            Found <strong style="color: var(--text);" th:text="${players.size()}">0</strong> player(s)
+                        </p>
+                        
+                        <div style="display: grid; gap: 0.75rem;">
+                            <div th:each="player : ${players}" 
+                                 style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1rem; transition: all 0.2s;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                                    <div style="flex: 1;">
+                                        <a th:href="@{/profile/{id}(id=${player.id})}" style="color: var(--accent); text-decoration: none; font-size: 1.1rem; font-weight: 600;">
+                                            <span th:text="${player.login}">Username</span>
+                                        </a>
+                                        <div style="margin-top: 0.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted);">
+                                            <span>
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 0.25rem;">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                                </svg>
+                                                Position: <strong style="color: var(--text);" th:text="${player.position != null ? player.position.name() : 'UNDEFINED'}">UNDEFINED</strong>
+                                            </span>
+                                            <span th:if="${player.inGameId != null && !player.inGameId.isEmpty()}">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 0.25rem;">
+                                                    <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                                                    <polyline points="17 2 12 7 7 2"></polyline>
+                                                </svg>
+                                                ID: <strong style="color: var(--text);" th:text="${player.inGameId}">ID</strong>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <a th:href="@{/profile/{id}(id=${player.id})}" class="btn" style="padding: 0.5rem 1rem;">
+                                        View Profile
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div th:if="${players == null || players.isEmpty()}" style="text-align: center; padding: 3rem 1rem;">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--muted); margin-bottom: 1rem;">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <p style="color: var(--muted); font-size: 1.1rem;">No players found</p>
+                        <p th:if="${search}" style="color: var(--muted); margin-top: 0.5rem;">Try a different search term</p>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <a class="btn" href="/main">Back to Home</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

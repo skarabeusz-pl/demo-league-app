@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>My Team</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            
+            <!-- Success/Error Messages -->
+            <div th:if="${success}" class="alert-success" style="margin-bottom: 1rem; padding: 1rem; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; color: #4ade80;">
+                <p th:text="${success}"></p>
+            </div>
+            <div th:if="${error}" class="alert-error" style="margin-bottom: 1rem; padding: 1rem; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #f87171;">
+                <p th:text="${error}"></p>
+            </div>
+            
+            <!-- No Team - Show Options -->
+            <section th:if="${team == null && pendingRequest == null}" class="card" aria-label="Team Management">
+                <header class="header">
+                    <h1>My Team</h1>
+                </header>
+                
+                <div class="content" style="padding: 2rem; text-align: center;">
+                    <p style="color: var(--muted); margin-bottom: 2rem; font-size: 1.1rem;">
+                        You are not part of any team yet.
+                    </p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="/my-team/join" class="btn btn-primary" style="background: var(--accent); border-color: var(--accent);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 8px;">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <line x1="19" y1="8" x2="19" y2="14"></line>
+                                <line x1="22" y1="11" x2="16" y2="11"></line>
+                            </svg>
+                            JOIN TEAM
+                        </a>
+                        <a href="/my-team/create" class="btn btn-primary" style="background: rgba(168,85,247,0.8); border-color: rgba(168,85,247,0.9);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 8px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16"></line>
+                                <line x1="8" y1="12" x2="16" y2="12"></line>
+                            </svg>
+                            CREATE TEAM
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Pending Request -->
+            <section th:if="${pendingRequest != null}" class="card">
+                <header class="header">
+                    <h1>Pending Join Request</h1>
+                </header>
+                
+                <div class="content" style="padding: 2rem;">
+                    <div style="background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3); border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem;">
+                        <p style="color: var(--muted); margin-bottom: 1rem;">
+                            Your join request to <strong style="color: var(--text);" th:text="${pendingRequest.team.name}">Team Name</strong> is pending approval.
+                        </p>
+                        <form method="post" th:action="@{/my-team/request/cancel/{id}(id=${pendingRequest.id})}" style="display: inline;">
+                            <button type="submit" class="btn" style="background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4);">
+                                Cancel Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Has Team - Show Team Info -->
+            <section th:if="${team != null}" class="card">
+                <header class="header">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <img th:if="${team.logoUrl}" th:src="${team.logoUrl}" alt="Team Logo" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                        <div>
+                            <h1 th:text="${team.name}">Team Name</h1>
+                            <p style="color: var(--muted); margin: 0;" th:text="${team.abbreviation}">TN</p>
+                        </div>
+                    </div>
+                </header>
+                
+                <!-- Team Status -->
+                <div class="content" style="padding-top: 1rem;" th:if="${team != null && team.status != null && team.status.name() == 'PENDING'}">
+                    <div style="background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                        <strong style="color: #fbbf24;">⏳ PENDING FOR APPROVAL</strong>
+                        <p style="color: var(--muted); margin-top: 0.5rem; margin-bottom: 0;">Your team is awaiting admin approval.</p>
+                    </div>
+                </div>
+                
+                <!-- Team Info -->
+                <div class="content">
+                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem;">
+                        <div style="display: grid; gap: 1rem;">
+                            <div>
+                                <span style="color: var(--muted);">Country:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${team.country}">Country</strong>
+                            </div>
+                            <div th:if="${team.owner}">
+                                <span style="color: var(--muted);">Owner:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${team.owner.login}">Owner</strong>
+                            </div>
+                            <div th:if="${membership != null}">
+                                <span style="color: var(--muted);">Your Role:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${membership.role.name()}">PLAYER</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media Links -->
+                    <div th:if="${team.twitterUrl != null || team.facebookUrl != null || team.twitchUrl != null || team.youtubeUrl != null || team.tiktokUrl != null || team.instagramUrl != null}" 
+                         style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                        <a th:if="${team.twitterUrl}" th:href="${team.twitterUrl}" target="_blank" class="btn" style="padding: 0.5rem 1rem;">Twitter</a>
+                        <a th:if="${team.facebookUrl}" th:href="${team.facebookUrl}" target="_blank" class="btn" style="padding: 0.5rem 1rem;">Facebook</a>
+                        <a th:if="${team.twitchUrl}" th:href="${team.twitchUrl}" target="_blank" class="btn" style="padding: 0.5rem 1rem;">Twitch</a>
+                        <a th:if="${team.youtubeUrl}" th:href="${team.youtubeUrl}" target="_blank" class="btn" style="padding: 0.5rem 1rem;">YouTube</a>
+                        <a th:if="${team.tiktokUrl}" th:href="${team.tiktokUrl}" target="_blank" class="btn" style="padding: 0.5rem 1rem;">TikTok</a>
+                        <a th:if="${team.instagramUrl}" th:href="${team.instagramUrl}" target="_blank" class="btn" style="padding: 0.5rem 1rem;">Instagram</a>
+                    </div>
+                    
+                    <!-- Roster -->
+                    <h2 style="margin-top: 2rem; margin-bottom: 1rem;">Roster</h2>
+                    
+                    <div th:each="entry : ${roster}">
+                        <h3 style="color: var(--accent); margin-bottom: 0.5rem; font-size: 1.1rem;" th:text="${entry.key.name() == 'UNDEFINED' ? 'UNDEFINED' : entry.key.name() + 'S'}">Position</h3>
+                        <div th:if="${!entry.value.isEmpty()}" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                            <div th:each="member : ${entry.value}" style="padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                                    <div style="flex: 1;">
+                                        <a th:href="@{/profile/{id}(id=${member.user.id})}" style="color: var(--text); text-decoration: none; font-weight: 600;">
+                                            <strong th:text="${member.user.login}">Player Name</strong>
+                                        </a>
+                                        <span th:if="${member.role.name() == 'MANAGER'}" style="color: #fbbf24; font-size: 0.9rem; margin-left: 1rem; font-weight: bold;">MANAGER</span>
+                                        <span th:if="${member.role.name() == 'CO_MANAGER'}" style="color: #fcd34d; font-size: 0.9rem; margin-left: 1rem; font-weight: 600;">CO-MANAGER</span>
+                                        <span th:if="${member.role.name() == 'ASSISTANT'}" style="color: #4ade80; font-size: 0.9rem; margin-left: 1rem; font-weight: 500;">ASSISTANT</span>
+                                    </div>
+                                        
+                                        <!-- Management Actions (only for managers/co-managers, not for self) -->
+                                        <div th:if="${isMember and membership != null and canManage != null && canManage && member.user.id != membership.user.id}" style="display: flex; gap: 0.5rem; align-items: center;">
+                                            <!-- Role Assignment - Only for Manager and Co-Manager -->
+                                            <form method="post" th:action="@{/my-team/member/{id}/role(id=${member.id})}" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                                                <select name="role" th:value="${member.role.name()}"
+                                                        style="padding: 0.4rem 0.6rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; color: var(--text); font-size: 0.85rem;">
+                                                    <option value="PLAYER" th:selected="${member.role.name() == 'PLAYER'}">Player</option>
+                                                    <option value="ASSISTANT" th:selected="${member.role.name() == 'ASSISTANT'}">Assistant</option>
+                                                    <!-- Co-Manager option only visible for Manager -->
+                                                    <option th:if="${isManager}" value="CO_MANAGER" th:selected="${member.role.name() == 'CO_MANAGER'}">Co-Manager</option>
+                                                </select>
+                                                <button type="submit" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; background: rgba(59,130,246,0.2); border-color: rgba(59,130,246,0.4);">
+                                                    Update
+                                                </button>
+                                            </form>
+                                            
+                                            <!-- Remove Player - Manager can remove anyone except self, Co-Manager can remove only players and assistants -->
+                                            <form th:if="${isManager || (isCoManager && member.role.name() != 'CO_MANAGER' && member.role.name() != 'MANAGER')}" 
+                                                  method="post" th:action="@{/my-team/member/{id}/remove(id=${member.id})}" 
+                                                  onsubmit="return confirm('Remove this player from the team?');" style="display: inline;">
+                                                <button type="submit" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.85rem; background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4);">
+                                                    Remove
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <div th:if="${entry.value.isEmpty()}" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem; margin-bottom: 1rem;">
+                            <p style="color: var(--muted); margin: 0; font-style: italic; font-size: 0.9rem;">No players in this position yet</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Pending Join Requests (only for managers) -->
+                    <div th:if="${isMember and canManage != null && canManage && pendingRequests != null && !pendingRequests.isEmpty()}">
+                        <h2 style="margin-top: 2rem; margin-bottom: 1rem;">Pending Join Requests</h2>
+                        <div style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); border-radius: 8px; padding: 1rem;">
+                            <div th:each="request : ${pendingRequests}" style="padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                                    <div>
+                                        <a th:href="@{/profile/{id}(id=${request.user.id})}" style="color: var(--text); text-decoration: none; font-weight: 600;">
+                                            <strong th:text="${request.user.login}">Player Name</strong>
+                                        </a>
+                                        <p style="color: var(--muted); margin: 0.25rem 0 0 0; font-size: 0.9rem;">
+                                            Position: <span th:text="${request.user.position != null ? request.user.position.name() : 'UNDEFINED'}">Undefined</span>
+                                        </p>
+                                    </div>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <form method="post" th:action="@{/my-team/request/approve/{id}(id=${request.id})}" style="display: inline;">
+                                            <button type="submit" class="btn" style="background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.4);">
+                                                Accept
+                                            </button>
+                                        </form>
+                                        <form method="post" th:action="@{/my-team/request/reject/{id}(id=${request.id})}" style="display: inline;">
+                                            <button type="submit" class="btn" style="background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4);">
+                                                Reject
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Actions (only for team members) -->
+                <div class="actions" th:if="${isMember}">
+                    <form method="post" action="/my-team/leave" onsubmit="return confirm('Are you sure you want to leave this team?');">
+                        <button type="submit" class="btn" style="background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4);">
+                            Leave Team
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Back button for non-members -->
+                <div class="actions" th:unless="${isMember}">
+                    <a href="javascript:history.back()" class="btn">Back</a>
+                </div>
+            </section>
+            
+        </div>
+    </div>
+</body>
+</html>

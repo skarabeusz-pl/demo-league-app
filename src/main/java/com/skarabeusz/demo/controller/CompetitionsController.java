@@ -1,5 +1,6 @@
 package com.skarabeusz.demo.controller;
 
+import com.skarabeusz.demo.dto.CompetitionSystemGroup;
 import com.skarabeusz.demo.model.Competition;
 import com.skarabeusz.demo.service.CompetitionService;
 import org.springframework.stereotype.Controller;
@@ -12,6 +13,7 @@ import java.util.List;
 public class CompetitionsController {
     
     private static final String ATTR_COMPETITIONS = "competitions";
+    private static final String ATTR_COMPETITION_GROUPS = "competitionGroups";
     private static final String ATTR_ACTIVE_PAGE = "activePage";
     
     private final CompetitionService competitionService;
@@ -22,8 +24,13 @@ public class CompetitionsController {
 
     @RequestMapping("competitions")
     public String competitions(Model model) {
-        List<Competition> competitions = competitionService.getAllCompetitionsSorted();
-        model.addAttribute(ATTR_COMPETITIONS, competitions);
+        List<CompetitionSystemGroup> competitionGroups = competitionService.getActiveCompetitionsGroupedBySystem();
+        int totalCompetitions = competitionGroups.stream()
+            .mapToInt(group -> group.getCompetitions().size())
+            .sum();
+        
+        model.addAttribute(ATTR_COMPETITION_GROUPS, competitionGroups);
+        model.addAttribute("totalCompetitions", totalCompetitions);
         model.addAttribute(ATTR_ACTIVE_PAGE, ATTR_COMPETITIONS);
         return ATTR_COMPETITIONS;
     }

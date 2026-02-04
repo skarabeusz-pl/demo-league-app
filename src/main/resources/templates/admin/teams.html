@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Team Management</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center" style="max-width: 1200px;">
+            <section class="card" aria-label="Team Management" style="max-width: 100%;">
+                <header class="header">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div class="logo" aria-hidden="true"></div>
+                            <h1>Team Management</h1>
+                        </div>
+                        <a href="/admin" class="btn">Back to Dashboard</a>
+                    </div>
+                </header>
+                <p class="subtitle">
+                    Manage user-created teams, approve pending teams, and moderate team content.
+                </p>
+                
+                <!-- Success/Error Messages -->
+                <div th:if="${success}" style="padding: 12px; margin: 0 32px 16px; background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; color: #86efac;">
+                    <span th:text="${success}">Success message</span>
+                </div>
+                <div th:if="${error}" style="padding: 12px; margin: 0 32px 16px; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #fca5a5;">
+                    <span th:text="${error}">Error message</span>
+                </div>
+                
+                <!-- Tabs -->
+                <div style="display: flex; gap: 0.5rem; padding: 0 32px; margin-bottom: 1rem; border-bottom: 2px solid rgba(255,255,255,0.08);">
+                    <a href="/admin/teams/active" class="btn" th:classappend="${tab == 'active'} ? 'active' : ''" 
+                       style="border-radius: 8px 8px 0 0; border-bottom: none;">Active</a>
+                    <a href="/admin/teams/pending" class="btn" th:classappend="${tab == 'pending'} ? 'active' : ''" 
+                       style="border-radius: 8px 8px 0 0; border-bottom: none;">Pending</a>
+                    <a href="/admin/teams/banned" class="btn" th:classappend="${tab == 'banned'} ? 'active' : ''" 
+                       style="border-radius: 8px 8px 0 0; border-bottom: none;">Banned</a>
+                    <a href="/admin/teams/archived" class="btn" th:classappend="${tab == 'archived'} ? 'active' : ''" 
+                       style="border-radius: 8px 8px 0 0; border-bottom: none;">Archived</a>
+                    <a href="/admin/teams/rejected" class="btn" th:classappend="${tab == 'rejected'} ? 'active' : ''" 
+                       style="border-radius: 8px 8px 0 0; border-bottom: none;">Rejected</a>
+                </div>
+                
+                <!-- Teams Table (for active/pending/banned/archived) -->
+                <div th:if="${teams != null}" class="content">
+                    <div th:if="${teams.isEmpty()}" style="text-align: center; padding: 2rem; color: var(--muted);">
+                        No teams found in this category.
+                    </div>
+                    
+                    <div th:if="${!teams.isEmpty()}" style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid rgba(255,255,255,0.12);">
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Logo</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Name</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Abbr</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Country</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Owner</th>
+                                    <th style="padding: 12px; text-align: center; color: var(--muted); font-weight: 600;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="team : ${teams}" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 12px;">
+                                        <img th:if="${team.logoUrl}" th:src="${team.logoUrl}" alt="Logo" style="width: 40px; height: 40px; border-radius: 6px; object-fit: cover;">
+                                        <span th:unless="${team.logoUrl}" style="color: var(--muted);">-</span>
+                                    </td>
+                                    <td style="padding: 12px;">
+                                        <a th:href="@{/admin/teams/{id}(id=${team.id})}" th:text="${team.name}" style="color: var(--text); text-decoration: none; font-weight: 500;">Team Name</a>
+                                    </td>
+                                    <td style="padding: 12px;" th:text="${team.abbreviation}">TN</td>
+                                    <td style="padding: 12px;" th:text="${team.country}">Country</td>
+                                    <td style="padding: 12px;">
+                                        <span th:if="${team.owner}" th:text="${team.owner.login}">Owner</span>
+                                        <span th:unless="${team.owner}" style="color: var(--muted);">None</span>
+                                    </td>
+                                    <td style="padding: 12px;">
+                                        <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+                                            <a th:href="@{/admin/teams/{id}(id=${team.id})}" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">View</a>
+                                            <a th:href="@{/admin/teams/{id}/edit(id=${team.id})}" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Edit</a>
+                                            
+                                            <!-- Pending Tab Actions -->
+                                            <form th:if="${tab == 'pending'}" method="post" th:action="@{/admin/teams/{id}/approve(id=${team.id})}" style="display: inline;">
+                                                <button type="submit" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.9rem; background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.4);">Approve</button>
+                                            </form>
+                                            <button th:if="${tab == 'pending'}" th:data-team-id="${team.id}" th:data-team-name="${team.name}" 
+                                                    onclick="showRejectModal(this.dataset.teamId, this.dataset.teamName)"
+                                                    class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.9rem; background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4);">Reject</button>
+                                            
+                                            <!-- Active Tab Actions -->
+                                            <form th:if="${tab == 'active'}" method="post" th:action="@{/admin/teams/{id}/ban(id=${team.id})}" onsubmit="return confirm('Ban this team?');" style="display: inline;">
+                                                <button type="submit" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.9rem; background: rgba(251,191,36,0.2); border-color: rgba(251,191,36,0.4);">Ban</button>
+                                            </form>
+                                            <form th:if="${tab == 'active'}" method="post" th:action="@{/admin/teams/{id}/delete(id=${team.id})}" onsubmit="return confirm('Delete this team permanently?');" style="display: inline;">
+                                                <button type="submit" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.9rem; background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4);">Delete</button>
+                                            </form>
+                                            
+                                            <!-- Banned Tab Actions -->
+                                            <form th:if="${tab == 'banned'}" method="post" th:action="@{/admin/teams/{id}/unban(id=${team.id})}" style="display: inline;">
+                                                <button type="submit" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.9rem; background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.4);">Unban</button>
+                                            </form>
+                                            
+                                            <!-- Archived Tab - show transfer ownership option -->
+                                            <span th:if="${tab == 'archived'}" style="color: var(--muted); font-size: 0.9rem;">Edit to assign owner</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Rejected Teams Table -->
+                <div th:if="${rejectedTeams != null}" class="content">
+                    <div th:if="${rejectedTeams.isEmpty()}" style="text-align: center; padding: 2rem; color: var(--muted);">
+                        No rejected teams found.
+                    </div>
+                    
+                    <div th:if="${!rejectedTeams.isEmpty()}" style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid rgba(255,255,255,0.12);">
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Name</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Abbr</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Country</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Requested By</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Rejected At</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Reason</th>
+                                    <th style="padding: 12px; text-align: center; color: var(--muted); font-weight: 600;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="team : ${rejectedTeams}" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 12px;" th:text="${team.name}">Team Name</td>
+                                    <td style="padding: 12px;" th:text="${team.abbreviation}">TN</td>
+                                    <td style="padding: 12px;" th:text="${team.country}">Country</td>
+                                    <td style="padding: 12px;">
+                                        <span th:if="${team.requestedBy}" th:text="${team.requestedBy.login}">User</span>
+                                        <span th:unless="${team.requestedBy}" style="color: var(--muted);">Unknown</span>
+                                    </td>
+                                    <td style="padding: 12px;" th:text="${#temporals.format(team.rejectedAt, 'yyyy-MM-dd HH:mm')}">Date</td>
+                                    <td style="padding: 12px; max-width: 200px;" th:text="${team.rejectionReason}">Reason</td>
+                                    <td style="padding: 12px; text-align: center;">
+                                        <form method="post" th:action="@{/admin/teams/rejected/{id}/activate(id=${team.id})}" onsubmit="return confirm('Make this team active?');" style="display: inline;">
+                                            <button type="submit" class="btn" style="padding: 0.4rem 0.8rem; font-size: 0.9rem; background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.4);">Make Active</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- Reject Modal -->
+    <div id="rejectModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: var(--card); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 2rem; max-width: 500px; width: 90%;">
+            <h2 style="margin-bottom: 1rem;">Reject Team</h2>
+            <p id="rejectTeamName" style="color: var(--muted); margin-bottom: 1.5rem;">Team: <strong style="color: var(--text);"></strong></p>
+            
+            <form id="rejectForm" method="post">
+                <label for="reason" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Rejection Reason:</label>
+                <textarea id="reason" name="reason" rows="4" required
+                          style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); resize: vertical;"></textarea>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn" style="flex: 1; background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.4);">Reject Team</button>
+                    <button type="button" onclick="closeRejectModal()" class="btn" style="flex: 1;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        function showRejectModal(teamId, teamName) {
+            const modal = document.getElementById('rejectModal');
+            const form = document.getElementById('rejectForm');
+            const nameSpan = document.querySelector('#rejectTeamName strong');
+            
+            form.action = '/admin/teams/' + teamId + '/reject';
+            nameSpan.textContent = teamName;
+            modal.style.display = 'flex';
+        }
+        
+        function closeRejectModal() {
+            const modal = document.getElementById('rejectModal');
+            modal.style.display = 'none';
+            document.getElementById('reason').value = '';
+        }
+        
+        // Close modal on outside click
+        document.getElementById('rejectModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeRejectModal();
+            }
+        });
+    </script>
+</body>
+</html>

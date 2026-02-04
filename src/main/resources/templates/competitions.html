@@ -6,67 +6,101 @@
 <body>
     <div th:fragment="content">
         <div class="center">
-            <section class="card" role="region" aria-label="Competitions">
+            <section class="card" aria-label="Competitions">
                 <header class="header">
                     <div class="logo" aria-hidden="true"></div>
                     <h1>Competitions</h1>
                 </header>
 
-                <p class="subtitle">Browse and participate in ongoing competitions.</p>
+                <p class="subtitle">Browse and participate in active competitions grouped by system.</p>
 
                 <div class="content">
-                    <!-- Display competitions if available -->
-                    <div th:if="${competitions != null and !competitions.isEmpty()}">
-                        <div th:each="comp : ${competitions}" style="margin-bottom: 20px; padding: 15px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.04);">
-                            <div style="display: flex; align-items: center; gap: 15px;">
-                                <img th:if="${comp.logoUrl != null}" th:src="${comp.logoUrl}" alt="Competition Logo" style="width: 50px; height: 50px; border-radius: 8px;" />
-                                <div style="flex: 1;">
-                                    <h3 th:text="${comp.name}" style="margin: 0 0 5px 0;">Competition Name</h3>
-                                    <span th:text="${comp.type}" style="color: var(--muted); font-size: 0.9rem;">Type</span>
+                    <!-- Display competitions grouped by system if available -->
+                    <div th:if="${competitionGroups != null and !competitionGroups.isEmpty()}">
+                        <!-- Loop through each competition system group -->
+                        <div th:each="group : ${competitionGroups}" style="margin-bottom: 30px;">
+                            
+                            <!-- System Header -->
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 2px solid rgba(59,130,246,0.3);">
+                                <img th:if="${group.system.logoUrl != null}" 
+                                     th:src="${group.system.logoUrl}" 
+                                     th:alt="${group.system.name} + ' Logo'" 
+                                     style="width: 40px; height: 40px; border-radius: 6px;" />
+                                <div>
+                                    <h2 th:text="${group.system.name}" style="margin: 0; font-size: 1.3rem; color: rgba(59,130,246,1);">System Name</h2>
+                                    <span th:text="${group.system.abbreviation}" style="color: var(--muted); font-size: 0.85rem;">Abbreviation</span>
                                 </div>
                             </div>
-                            <div th:if="${!comp.teams.isEmpty()}" style="margin-top: 10px;">
-                                <strong style="color: var(--muted); font-size: 0.85rem;">Teams:</strong>
-                                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
-                                    <span th:each="team : ${comp.teams}" 
-                                          th:text="${team.name}" 
-                                          style="padding: 4px 10px; background: rgba(59,130,246,0.2); border-radius: 6px; font-size: 0.85rem;">
-                                        Team Name
-                                    </span>
+                            
+                            <!-- Competitions under this system -->
+                            <div style="display: grid; gap: 15px;">
+                                <div th:each="comp : ${group.competitions}" 
+                                     style="padding: 15px; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(255,255,255,0.04); transition: all 0.2s;">
+                                    
+                                    <div style="display: flex; align-items: center; gap: 15px;">
+                                        <img th:if="${comp.logoUrl != null}" 
+                                             th:src="${comp.logoUrl}" 
+                                             alt="Competition Logo" 
+                                             style="width: 50px; height: 50px; border-radius: 8px;" />
+                                        <div style="flex: 1;">
+                                            <h3 th:text="${comp.name}" style="margin: 0 0 5px 0;">Competition Name</h3>
+                                            <div style="display: flex; gap: 10px; align-items: center;">
+                                                <span th:text="${comp.type}" 
+                                                      style="padding: 3px 8px; background: rgba(59,130,246,0.2); border-radius: 4px; color: rgba(59,130,246,1); font-size: 0.8rem; font-weight: 600;">Type</span>
+                                                <span th:if="${comp.shortName != null}" 
+                                                      th:text="${comp.shortName}" 
+                                                      style="color: var(--muted); font-size: 0.85rem;">Short Name</span>
+                                            </div>
+                                        </div>
+                                        <a th:href="@{/competitions/{id}(id=${comp.id})}" 
+                                           class="btn primary" 
+                                           style="margin-left: auto;">View Details</a>
+                                    </div>
+                                    
+                                    <!-- Display active seasons for this competition -->
+                                    <div th:if="${comp.seasons != null and !comp.seasons.isEmpty()}" 
+                                         style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+                                        <strong style="color: var(--muted); font-size: 0.85rem;">Active Seasons:</strong>
+                                        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+                                            <span th:each="season : ${comp.seasons}" 
+                                                  th:if="${season.status.name() != 'DRAFT'}"
+                                                  style="padding: 5px 12px; background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.3); border-radius: 6px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 2px;">
+                                                <span th:text="${season.name}" style="font-weight: 600;">Season Name</span>
+                                                <span th:text="${season.status}" 
+                                                      style="font-size: 0.75rem; color: var(--muted);">Status</span>
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     
                     <!-- Show message if no competitions -->
-                    <div th:if="${competitions == null or competitions.isEmpty()}" style="text-align: center; padding: 20px; color: var(--muted);">
-                        <p>No competitions available yet. Check back soon!</p>
+                    <div th:if="${competitionGroups == null or competitionGroups.isEmpty()}" 
+                         style="text-align: center; padding: 40px 20px; color: var(--muted);">
+                        <p style="font-size: 1.1rem;">No active competitions available yet.</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">Check back soon for upcoming leagues, tournaments, and ladders!</p>
                     </div>
                     
-                    <div class="kpi" aria-label="Competition Stats">
+                    <!-- KPI Section -->
+                    <div th:if="${competitionGroups != null and !competitionGroups.isEmpty()}" 
+                         class="kpi" 
+                         aria-label="Competition Stats" 
+                         style="margin-top: 30px;">
                         <div class="kpi-item">
-                            <div class="label">Active</div>
-                            <div class="value" th:text="${competitions != null ? competitions.size() : 0}">0</div>
+                            <div class="label">Systems</div>
+                            <div class="value" th:text="${competitionGroups.size()}">0</div>
                         </div>
                         <div class="kpi-item">
-                            <div class="label">Participants</div>
-                            <div class="value">1,234</div>
-                        </div>
-                        <div class="kpi-item">
-                            <div class="label">Prize Pool</div>
-                            <div class="value">$10K</div>
+                            <div class="label">Active Competitions</div>
+                            <div class="value" th:text="${totalCompetitions}">0</div>
                         </div>
                     </div>
-                </div>
-
-                <div class="actions">
-                    <a class="btn primary" href="/competitions/active">View Active</a>
-                    <a class="btn" href="/competitions/upcoming">Upcoming</a>
-                    <a class="btn" href="/competitions/past">Past Results</a>
                 </div>
 
                 <div class="footer">
-                    <span>Join competitions to test your skills.</span>
+                    <span>Join competitions to test your skills and compete with others.</span>
                 </div>
             </section>
         </div>

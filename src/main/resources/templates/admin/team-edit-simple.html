@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Edit Team</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center" style="max-width: 800px;">
+            <section class="card">
+                <header class="header">
+                    <h1>Edit Team</h1>
+                </header>
+                
+                <div class="content">
+                    <!-- Basic Information -->
+                    <h2 style="margin-bottom: 1rem;">Basic Information</h2>
+                    <form method="post" th:action="@{/admin/teams/{id}/edit-basic(id=${team.id})}" 
+                          style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+                        <div style="display: grid; gap: 1rem;">
+                            <div>
+                                <label for="name" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">
+                                    Team Name <span style="color: #ef4444;">*</span>
+                                </label>
+                                <input type="text" id="name" name="name" th:value="${team.name}" required maxlength="100"
+                                       style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                            </div>
+                            
+                            <div>
+                                <label for="abbreviation" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">
+                                    Abbreviation (max 3 letters) <span style="color: #ef4444;">*</span>
+                                </label>
+                                <input type="text" id="abbreviation" name="abbreviation" th:value="${team.abbreviation}" required maxlength="3" 
+                                       style="width: 150px; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); text-transform: uppercase;">
+                            </div>
+                            
+                            <div>
+                                <label for="country" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">
+                                    Country <span style="color: #ef4444;">*</span>
+                                </label>
+                                <select id="country" name="country" required
+                                        style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                                    <option value="">Select a country</option>
+                                    <option th:each="country : ${countries}" 
+                                            th:value="${country}" 
+                                            th:text="${country}"
+                                            th:selected="${country == team.country}">Country</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="status" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">
+                                    Status <span style="color: #ef4444;">*</span>
+                                </label>
+                                <select id="status" name="status" required
+                                        style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                                    <option value="PENDING" th:selected="${team.status.name() == 'PENDING'}">Pending</option>
+                                    <option value="ACTIVE" th:selected="${team.status.name() == 'ACTIVE'}">Active</option>
+                                    <option value="BANNED" th:selected="${team.status.name() == 'BANNED'}">Banned</option>
+                                    <option value="ARCHIVED" th:selected="${team.status.name() == 'ARCHIVED'}">Archived</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="background: var(--accent); border-color: var(--accent);">
+                                Update Basic Info
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Logo -->
+                    <h2 style="margin-bottom: 1rem;">Team Logo</h2>
+                    <form method="post" th:action="@{/admin/teams/{id}/edit-logo(id=${team.id})}" enctype="multipart/form-data"
+                          style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+                        <div th:if="${team.logoUrl}" style="margin-bottom: 1rem;">
+                            <span style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Current Logo:</span>
+                            <img th:src="${team.logoUrl}" alt="Current Logo" style="width: 100px; height: 100px; border-radius: 8px; object-fit: cover;">
+                        </div>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            <label for="logo" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">
+                                Upload New Logo (PNG/JPG, max 4MB) <span style="color: #ef4444;">*</span>
+                            </label>
+                            <input type="file" id="logo" name="logo" accept=".png,.jpg,.jpeg" required
+                                   style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="background: var(--accent); border-color: var(--accent);">
+                            Update Logo
+                        </button>
+                    </form>
+                    
+                    <!-- Social Media -->
+                    <h2 style="margin-bottom: 1rem;">Social Media Links</h2>
+                    <form method="post" th:action="@{/admin/teams/{id}/edit-social(id=${team.id})}"
+                          style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+                        <div style="display: grid; gap: 1rem;">
+                            <div>
+                                <label for="twitterUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Twitter URL</label>
+                                <input type="url" id="twitterUrl" name="twitterUrl" th:value="${team.twitterUrl}" placeholder="https://twitter.com/yourteam"
+                                       style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                            </div>
+                            
+                            <div>
+                                <label for="facebookUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Facebook URL</label>
+                                <input type="url" id="facebookUrl" name="facebookUrl" th:value="${team.facebookUrl}" placeholder="https://facebook.com/yourteam"
+                                       style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                            </div>
+                            
+                            <div>
+                                <label for="twitchUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Twitch URL</label>
+                                <input type="url" id="twitchUrl" name="twitchUrl" th:value="${team.twitchUrl}" placeholder="https://twitch.tv/yourteam"
+                                       style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                            </div>
+                            
+                            <div>
+                                <label for="youtubeUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">YouTube URL</label>
+                                <input type="url" id="youtubeUrl" name="youtubeUrl" th:value="${team.youtubeUrl}" placeholder="https://youtube.com/@yourteam"
+                                       style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                            </div>
+                            
+                            <div>
+                                <label for="tiktokUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">TikTok URL</label>
+                                <input type="url" id="tiktokUrl" name="tiktokUrl" th:value="${team.tiktokUrl}" placeholder="https://tiktok.com/@yourteam"
+                                       style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                            </div>
+                            
+                            <div>
+                                <label for="instagramUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Instagram URL</label>
+                                <input type="url" id="instagramUrl" name="instagramUrl" th:value="${team.instagramUrl}" placeholder="https://instagram.com/yourteam"
+                                       style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="background: var(--accent); border-color: var(--accent);">
+                                Update Social Media
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="actions">
+                    <a th:href="@{/admin/teams/{id}(id=${team.id})}" class="btn">Back to Team Detail</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

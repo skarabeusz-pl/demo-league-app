@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Create Team</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" aria-label="Create Team">
+                <header class="header">
+                    <h1>Create New Team</h1>
+                </header>
+                
+                <div class="content">
+                    <form method="post" action="/my-team/create" enctype="multipart/form-data" style="display: grid; gap: 1rem;">
+                        
+                        <!-- Team Name -->
+                        <div>
+                            <label for="name" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">
+                                Team Name <span style="color: #ef4444;">*</span>
+                            </label>
+                            <input type="text" id="name" name="name" required maxlength="100"
+                                   style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                        </div>
+                        
+                        <!-- Abbreviation -->
+                        <div>
+                            <label for="abbreviation" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">
+                                Abbreviation (max 3 letters) <span style="color: #ef4444;">*</span>
+                            </label>
+                            <input type="text" id="abbreviation" name="abbreviation" required maxlength="3" 
+                                   style="width: 100px; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); text-transform: uppercase;">
+                        </div>
+                        
+                        <!-- Logo -->
+                        <div>
+                            <label for="logo" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">
+                                Team Logo (PNG/JPG, max 4MB)
+                            </label>
+                            <input type="file" id="logo" name="logo" accept=".png,.jpg,.jpeg"
+                                   style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                        </div>
+                        
+                        <!-- Country -->
+                        <div>
+                            <label for="country" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">
+                                Country <span style="color: #ef4444;">*</span>
+                            </label>
+                            <select id="country" name="country" required
+                                    style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                                <option value="">Select a country</option>
+                                <option th:each="country : ${countries}" th:value="${country}" th:text="${country}">Country</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Social Media -->
+                        <h3 style="margin-top: 1rem; color: var(--accent);">Social Media (Optional)</h3>
+                        
+                        <div>
+                            <label for="twitterUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Twitter URL</label>
+                            <input type="url" id="twitterUrl" name="twitterUrl" placeholder="https://twitter.com/yourteam"
+                                   style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                        </div>
+                        
+                        <div>
+                            <label for="facebookUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Facebook URL</label>
+                            <input type="url" id="facebookUrl" name="facebookUrl" placeholder="https://facebook.com/yourteam"
+                                   style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                        </div>
+                        
+                        <div>
+                            <label for="twitchUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Twitch URL</label>
+                            <input type="url" id="twitchUrl" name="twitchUrl" placeholder="https://twitch.tv/yourteam"
+                                   style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                        </div>
+                        
+                        <div>
+                            <label for="youtubeUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">YouTube URL</label>
+                            <input type="url" id="youtubeUrl" name="youtubeUrl" placeholder="https://youtube.com/@yourteam"
+                                   style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                        </div>
+                        
+                        <div>
+                            <label for="tiktokUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">TikTok URL</label>
+                            <input type="url" id="tiktokUrl" name="tiktokUrl" placeholder="https://tiktok.com/@yourteam"
+                                   style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                        </div>
+                        
+                        <div>
+                            <label for="instagramUrl" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Instagram URL</label>
+                            <input type="url" id="instagramUrl" name="instagramUrl" placeholder="https://instagram.com/yourteam"
+                                   style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                        </div>
+                        
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <button type="submit" class="btn btn-primary" style="flex: 1; background: var(--accent); border-color: var(--accent);">
+                                SUBMIT
+                            </button>
+                            <a href="/my-team" class="btn" style="flex: 1; text-align: center;">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

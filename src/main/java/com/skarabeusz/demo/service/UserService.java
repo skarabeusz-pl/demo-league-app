@@ -1,8 +1,9 @@
 package com.skarabeusz.demo.service;
 
+import com.skarabeusz.demo.exception.AuthenticationException;
+import com.skarabeusz.demo.exception.UserAlreadyExistsException;
 import com.skarabeusz.demo.model.User;
 import com.skarabeusz.demo.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,8 +14,11 @@ import java.util.Optional;
 @Transactional
 public class UserService {
     
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+    
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
     
     public List<User> getAllUsers() {
         return userRepository.findAll();
@@ -43,14 +47,11 @@ public class UserService {
     public User registerUser(User user) {
         // Validate that login and email don't already exist
         if (existsByLogin(user.getLogin())) {
-            throw new RuntimeException("Login already exists");
+            throw new UserAlreadyExistsException("Login already exists");
         }
         if (existsByEmail(user.getEmail())) {
-            throw new RuntimeException("Email already exists");
+            throw new UserAlreadyExistsException("Email already exists");
         }
-        
-        // In production, password should be encrypted here
-        // user.setPassword(passwordEncoder.encode(user.getPassword()));
         
         return userRepository.save(user);
     }
@@ -66,14 +67,12 @@ public class UserService {
         // Check if user exists and password matches
         if (userOptional.isPresent()) {
             User user = userOptional.get();
-            // In production, use password encoder to compare
-            // if (passwordEncoder.matches(password, user.getPassword()))
             if (user.getPassword().equals(password)) {
                 return user;
             }
         }
         
-        throw new RuntimeException("Invalid username/email or password");
+        throw new AuthenticationException("Invalid username/email or password");
     }
     
     public User updateUser(Long id, User userDetails) {
@@ -82,7 +81,6 @@ public class UserService {
         
         user.setLogin(userDetails.getLogin());
         user.setEmail(userDetails.getEmail());
-        user.setTeam(userDetails.getTeam());
         user.setPosition(userDetails.getPosition());
         user.setInGameId(userDetails.getInGameId());
         
@@ -91,5 +89,12 @@ public class UserService {
     
     public void deleteUser(Long id) {
         userRepository.deleteById(id);
+    }
+    
+    public List<User> searchUsers(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            return getAllUsers();
+        }
+        return userRepository.findByLoginContainingIgnoreCaseOrEmailContainingIgnoreCaseOrderByLoginAsc(query, query);
     }
 }

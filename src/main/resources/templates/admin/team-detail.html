@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Team Details</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center" style="max-width: 900px;">
+            <section class="card">
+                <header class="header">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <img th:if="${team.logoUrl}" th:src="${team.logoUrl}" alt="Team Logo" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                        <div>
+                            <h1 th:text="${team.name}">Team Name</h1>
+                            <p style="color: var(--muted); margin: 0;">
+                                <span th:text="${team.abbreviation}">TN</span> • 
+                                <span th:text="${team.status.name()}" style="text-transform: capitalize;">Status</span>
+                            </p>
+                        </div>
+                    </div>
+                </header>
+                
+                <div class="content">
+                    <!-- Team Information -->
+                    <h2 style="margin-bottom: 1rem;">Team Information</h2>
+                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+                        <div style="display: grid; gap: 1rem;">
+                            <div>
+                                <span style="color: var(--muted);">ID:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${team.id}">1</strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">Full Name:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${team.name}">Team Name</strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">Abbreviation:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${team.abbreviation}">TN</strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">Country:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${team.country}">Country</strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">Owner:</span>
+                                <strong style="margin-left: 0.5rem;">
+                                    <span th:if="${team.owner}" th:text="${team.owner.login}">Owner</span>
+                                    <span th:unless="${team.owner}" style="color: var(--muted);">None (Archived)</span>
+                                </strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">Status:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${team.status.name()}">Status</strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">Created:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${#temporals.format(team.createdAt, 'yyyy-MM-dd HH:mm')}">Date</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media Links -->
+                    <div th:if="${team.twitterUrl != null || team.facebookUrl != null || team.twitchUrl != null || team.youtubeUrl != null || team.tiktokUrl != null || team.instagramUrl != null}">
+                        <h2 style="margin-bottom: 1rem;">Social Media</h2>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                            <a th:if="${team.twitterUrl}" th:href="${team.twitterUrl}" target="_blank" class="btn">Twitter</a>
+                            <a th:if="${team.facebookUrl}" th:href="${team.facebookUrl}" target="_blank" class="btn">Facebook</a>
+                            <a th:if="${team.twitchUrl}" th:href="${team.twitchUrl}" target="_blank" class="btn">Twitch</a>
+                            <a th:if="${team.youtubeUrl}" th:href="${team.youtubeUrl}" target="_blank" class="btn">YouTube</a>
+                            <a th:if="${team.tiktokUrl}" th:href="${team.tiktokUrl}" target="_blank" class="btn">TikTok</a>
+                            <a th:if="${team.instagramUrl}" th:href="${team.instagramUrl}" target="_blank" class="btn">Instagram</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Team Members -->
+                    <h2 style="margin-bottom: 1rem;">Team Members (<span th:text="${members.size()}">0</span>)</h2>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid rgba(255,255,255,0.12);">
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Username</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Position</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Role</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted); font-weight: 600;">Joined</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:if="${members.isEmpty()}">
+                                    <td colspan="4" style="padding: 2rem; text-align: center; color: var(--muted);">No members</td>
+                                </tr>
+                                <tr th:each="member : ${members}" style="border-bottom: 1px solid rgba(255,255,255,0.06);">
+                                    <td style="padding: 12px;" th:text="${member.user.login}">Username</td>
+                                    <td style="padding: 12px;">
+                                        <span th:if="${member.user.position}" th:text="${member.user.position.name()}">Position</span>
+                                        <span th:unless="${member.user.position}" style="color: var(--muted);">Unknown</span>
+                                    </td>
+                                    <td style="padding: 12px;">
+                                        <span th:text="${member.role.name()}" 
+                                              th:style="${member.role.name() == 'MANAGER'} ? 'color: #fbbf24; font-weight: 600;' : ''">Role</span>
+                                    </td>
+                                    <td style="padding: 12px;" th:text="${#temporals.format(member.joinedAt, 'yyyy-MM-dd')}">Date</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Change Owner -->
+                    <h2 style="margin-bottom: 1rem;">Change Owner/Manager</h2>
+                    <form method="post" th:action="@{/admin/teams/{id}/change-owner(id=${team.id})}" 
+                          style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+                        <div style="display: flex; gap: 1rem; align-items: end;">
+                            <div style="flex: 1;">
+                                <label for="ownerSearch" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">
+                                    Search and Select New Owner
+                                </label>
+                                <input type="text" id="ownerSearch" placeholder="Type to search users..." onkeyup="filterOwners()"
+                                       style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text); margin-bottom: 0.5rem;">
+                                <select id="ownerId" name="ownerId" required size="5"
+                                        style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                                    <option th:each="user : ${users}" 
+                                            th:value="${user.id}" 
+                                            th:text="${user.login}"
+                                            th:selected="${team.owner != null && user.id == team.owner.id}">User</option>
+                                </select>
+                                <small style="color: var(--muted); display: block; margin-top: 0.5rem;">
+                                    The new owner will become the team manager. If they're not in the team, they'll be added automatically.
+                                </small>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="background: rgba(168,85,247,0.8); border-color: rgba(168,85,247,0.9);">
+                                Change Owner
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <script>
+                        function filterOwners() {
+                            const search = document.getElementById('ownerSearch').value.toLowerCase();
+                            const select = document.getElementById('ownerId');
+                            const options = select.options;
+                            
+                            for (let i = 0; i < options.length; i++) {
+                                const text = options[i].text.toLowerCase();
+                                options[i].style.display = text.includes(search) ? '' : 'none';
+                            }
+                        }
+                    </script>
+                </div>
+                
+                <div class="actions">
+                    <a th:href="@{/admin/teams/{id}/edit(id=${team.id})}" class="btn btn-primary" style="background: var(--accent); border-color: var(--accent);">Edit Team</a>
+                    <a href="/admin/teams/active" class="btn">Back to Teams</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

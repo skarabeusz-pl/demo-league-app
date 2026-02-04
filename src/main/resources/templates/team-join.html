@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>Join Team</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center">
+            <section class="card" aria-label="Join Team">
+                <header class="header">
+                    <h1>Join a Team</h1>
+                </header>
+                
+                <!-- Search Bar -->
+                <div class="content" style="padding-top: 1rem;">
+                    <form method="get" action="/my-team/join" style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="text" name="search" th:value="${search}" placeholder="Search teams by name..." 
+                                   style="flex: 1; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; color: var(--text);">
+                            <button type="submit" class="btn btn-primary" style="background: var(--accent); border-color: var(--accent);">Search</button>
+                        </div>
+                    </form>
+                    
+                    <!-- Teams List -->
+                    <div th:if="${teams.isEmpty()}" style="text-align: center; padding: 2rem; color: var(--muted);">
+                        No teams found.
+                    </div>
+                    
+                    <div th:if="${!teams.isEmpty()}" style="display: grid; gap: 1rem;">
+                        <div th:each="team : ${teams}" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <img th:if="${team.logoUrl}" th:src="${team.logoUrl}" alt="Team Logo" style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;">
+                                    <div>
+                                        <h3 style="margin: 0;" th:text="${team.name}">Team Name</h3>
+                                        <p style="color: var(--muted); margin: 0.25rem 0 0 0; font-size: 0.9rem;">
+                                            <span th:text="${team.abbreviation}">TN</span> • <span th:text="${team.country}">Country</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <form method="post" th:action="@{/my-team/join/{id}(id=${team.id})}">
+                                    <button type="submit" class="btn btn-primary" style="background: var(--accent); border-color: var(--accent);">
+                                        JOIN TEAM
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <a href="/my-team" class="btn">Back</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

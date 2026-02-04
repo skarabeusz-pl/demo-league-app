@@ -1,10 +1,13 @@
 package com.skarabeusz.demo.model;
 
 import jakarta.persistence.*;
+import java.io.Serializable;
 
 @Entity
 @Table(name = "users")
-public class User {
+public class User implements Serializable {
+    
+    private static final long serialVersionUID = 1L;
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,12 +22,13 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
     
-    @ManyToOne
-    @JoinColumn(name = "team_id")
-    private Team team;  // null at first
-    
+    @Enumerated(EnumType.STRING)
     @Column
-    private String position;  // empty at first
+    private PlayerPosition position = PlayerPosition.UNDEFINED;  // default UNDEFINED
+    
+    @Enumerated(EnumType.STRING)
+    @Column
+    private Specialization specialization = Specialization.NONE;  // default NONE
     
     @Column(name = "in_game_id")
     private String inGameId;  // empty at first
@@ -81,19 +85,11 @@ public class User {
         this.email = email;
     }
     
-    public Team getTeam() {
-        return team;
-    }
-    
-    public void setTeam(Team team) {
-        this.team = team;
-    }
-    
-    public String getPosition() {
+    public PlayerPosition getPosition() {
         return position;
     }
     
-    public void setPosition(String position) {
+    public void setPosition(PlayerPosition position) {
         this.position = position;
     }
     
@@ -119,5 +115,13 @@ public class User {
     
     public void setShirtNumber(Integer shirtNumber) {
         this.shirtNumber = shirtNumber;
+    }
+    
+    public Specialization getSpecialization() {
+        return specialization;
+    }
+    
+    public void setSpecialization(Specialization specialization) {
+        this.specialization = specialization;
     }
 }

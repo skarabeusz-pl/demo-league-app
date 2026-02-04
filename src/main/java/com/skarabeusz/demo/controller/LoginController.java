@@ -2,7 +2,7 @@ package com.skarabeusz.demo.controller;
 
 import com.skarabeusz.demo.model.User;
 import com.skarabeusz.demo.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.skarabeusz.demo.util.Constants;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -13,13 +13,16 @@ import jakarta.servlet.http.HttpSession;
 @Controller
 public class LoginController {
     
-    @Autowired
-    private UserService userService;
+    private final UserService userService;
+    
+    public LoginController(UserService userService) {
+        this.userService = userService;
+    }
     
     @GetMapping("login")
     public String showLoginForm(Model model) {
-        model.addAttribute("activePage", "login");
-        return "login";
+        model.addAttribute(Constants.ATTR_ACTIVE_PAGE, Constants.VIEW_LOGIN);
+        return Constants.VIEW_LOGIN;
     }
     
     @PostMapping("login")
@@ -31,23 +34,23 @@ public class LoginController {
             User user = userService.authenticateUser(loginOrEmail, password);
             
             // Store user in session
-            session.setAttribute("loggedInUser", user);
+            session.setAttribute(Constants.SESSION_USER, user);
             session.setAttribute("userId", user.getId());
             session.setAttribute("username", user.getLogin());
             
-            redirectAttributes.addFlashAttribute("successMessage", 
+            redirectAttributes.addFlashAttribute(Constants.FLASH_SUCCESS_MESSAGE, 
                 "Welcome back, " + user.getLogin() + "!");
-            return "redirect:/main";
+            return Constants.REDIRECT_MAIN;
         } catch (RuntimeException e) {
-            redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
-            return "redirect:/login";
+            redirectAttributes.addFlashAttribute(Constants.FLASH_ERROR_MESSAGE, e.getMessage());
+            return Constants.REDIRECT_LOGIN;
         }
     }
     
     @GetMapping("logout")
     public String logout(HttpSession session, RedirectAttributes redirectAttributes) {
         session.invalidate();
-        redirectAttributes.addFlashAttribute("successMessage", "You have been logged out successfully.");
-        return "redirect:/main";
+        redirectAttributes.addFlashAttribute(Constants.FLASH_SUCCESS_MESSAGE, "You have been logged out successfully.");
+        return Constants.REDIRECT_MAIN;
     }
 }

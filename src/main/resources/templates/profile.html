@@ -8,14 +8,33 @@
 
     <div th:fragment="content">
         <div class="center">
-            <section class="card" role="region" aria-label="User Profile" style="max-width: 500px;">
+            <section class="card" aria-label="User Profile" style="max-width: 800px;">
                 <header class="header">
                     <div class="logo" aria-hidden="true"></div>
                     <h1>Player Profile</h1>   
                 </header>
                 
-                <!-- Football Card Style Profile -->
+                <!-- Tab Navigation -->
+                <div style="display: flex; gap: 0; border-bottom: 2px solid rgba(255,255,255,0.1); margin: 0 32px;">
+                    <button class="profile-tab active" data-tab="overview" 
+                            style="flex: 1; padding: 16px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; font-weight: 600; border-bottom: 3px solid transparent; transition: all 0.3s;">
+                        Overview
+                    </button>
+                    <button class="profile-tab" data-tab="history" 
+                            style="flex: 1; padding: 16px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; font-weight: 600; border-bottom: 3px solid transparent; transition: all 0.3s;">
+                        Team History
+                    </button>
+                    <button class="profile-tab" data-tab="stats" 
+                            style="flex: 1; padding: 16px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; font-weight: 600; border-bottom: 3px solid transparent; transition: all 0.3s;">
+                        Stats
+                    </button>
+                </div>
+                
+                <!-- Tab Content Container -->
                 <div class="content" style="padding: 0;">
+                    
+                    <!-- Overview Tab -->
+                    <div class="tab-content active" data-tab-content="overview">
                     <!-- Player Card -->
                     <div style="background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(168,85,247,0.15)); border: 2px solid rgba(59,130,246,0.3); border-radius: 12px; padding: 24px; margin: 0 32px 24px;">
                         
@@ -34,7 +53,7 @@
                         <!-- Username -->
                         <div style="text-align: center; margin-bottom: 24px;">
                             <h2 th:text="${user.login}" style="font-size: 1.75rem; font-weight: 700; margin-bottom: 4px; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Username</h2>
-                            <p style="color: var(--muted); font-size: 0.9rem;" th:text="${user.email}">email@example.com</p>
+                            <p th:if="${isOwnProfile}" style="color: var(--muted); font-size: 0.9rem;" th:text="${user.email}">email@example.com</p>
                         </div>
                         
                         <!-- Player Stats Grid -->
@@ -52,20 +71,6 @@
                                 <span th:text="${user.inGameId != null and !user.inGameId.isEmpty()} ? ${user.inGameId} : 'Not set'" style="font-weight: 600; color: var(--text);">Not set</span>
                             </div>
                             
-                            <!-- Team/Club -->
-                            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-                                <div style="display: flex; align-items: center; gap: 10px;">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
-                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                        <circle cx="9" cy="7" r="4"></circle>
-                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                    </svg>
-                                    <span style="color: var(--muted); font-size: 0.9rem;">Team</span>
-                                </div>
-                                <span th:text="${user.team != null} ? ${user.team.name} : 'Free Agent'" style="font-weight: 600; color: var(--text);">Free Agent</span>
-                            </div>
-                            
                             <!-- Position -->
                             <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
                                 <div style="display: flex; align-items: center; gap: 10px;">
@@ -76,7 +81,18 @@
                                     </svg>
                                     <span style="color: var(--muted); font-size: 0.9rem;">Position</span>
                                 </div>
-                                <span th:text="${user.position != null and !user.position.isEmpty()} ? ${user.position} : 'Not set'" style="font-weight: 600; color: var(--text);">Not set</span>
+                                <span th:text="${user.position != null} ? ${user.position.name()} : 'UNDEFINED'" style="font-weight: 600; color: var(--text);">UNDEFINED</span>
+                            </div>
+                            
+                            <!-- Specialization -->
+                            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                    </svg>
+                                    <span style="color: var(--muted); font-size: 0.9rem;">Specialization</span>
+                                </div>
+                                <span th:text="${user.specialization != null} ? ${user.specialization.displayName} : 'None'" style="font-weight: 600; color: var(--text);">None</span>
                             </div>
                             
                             <!-- Shirt Number -->
@@ -91,11 +107,25 @@
                                 <span th:text="${user.shirtNumber != null and user.shirtNumber > 0} ? ${user.shirtNumber} : 'Not set'" style="font-weight: 600; color: var(--text);">Not set</span>
                             </div>
                             
+                            <!-- Team -->
+                            <div th:if="${teamMembership}" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                    </svg>
+                                    <span style="color: var(--muted); font-size: 0.9rem;">Team</span>
+                                </div>
+                                <a th:href="@{/teams/{id}(id=${teamMembership.team.id})}" th:text="${teamMembership.team.name}" style="font-weight: 600; color: var(--accent); text-decoration: none;">Team Name</a>
+                            </div>
+                            
                         </div>
                     </div>
                     
                     <!-- Account Info -->
-                    <div style="padding: 0 32px 28px;">
+                    <div th:if="${isOwnProfile}" style="padding: 0 32px 28px;">
                         <h3 style="margin-bottom: 12px; font-size: 1.1rem;">Account Information</h3>
                         <div style="display: grid; gap: 8px;">
                             <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">
@@ -108,18 +138,161 @@
                             </div>
                         </div>
                     </div>
+                    </div>
+                    <!-- End Overview Tab -->
+                    
+                    <!-- Team History Tab -->
+                    <div class="tab-content" data-tab-content="history" style="display: none; padding: 32px;">
+                        <h3 style="margin-bottom: 20px; font-size: 1.3rem; display: flex; align-items: center; gap: 10px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            Team History
+                        </h3>
+                        
+                        <div th:if="${teamHistory != null and !teamHistory.isEmpty()}">
+                            <div th:each="history : ${teamHistory}" 
+                                 style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px; margin-bottom: 16px;">
+                                
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                                    <div>
+                                        <h4 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 4px; color: var(--accent);">
+                                            <a th:href="@{/teams/{id}(id=${history.team.id})}" 
+                                               th:text="${history.team.name}" 
+                                               style="color: var(--accent); text-decoration: none;">
+                                                Team Name
+                                            </a>
+                                        </h4>
+                                        <p th:text="${history.team.abbreviation}" style="color: var(--muted); font-size: 0.9rem;">ABV</p>
+                                    </div>
+                                    <span th:text="${history.role.name()}" 
+                                          style="background: rgba(59,130,246,0.2); color: #60a5fa; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">
+                                        PLAYER
+                                    </span>
+                                </div>
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+                                    <div>
+                                        <span style="color: var(--muted); font-size: 0.85rem; display: block; margin-bottom: 4px;">Joined</span>
+                                        <span th:text="${#temporals.format(history.joinedAt, 'MMM dd, yyyy')}" style="font-weight: 600;">Jan 01, 2024</span>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--muted); font-size: 0.85rem; display: block; margin-bottom: 4px;">Left</span>
+                                        <span th:if="${history.leftAt != null}" 
+                                              th:text="${#temporals.format(history.leftAt, 'MMM dd, yyyy')}" 
+                                              style="font-weight: 600;">
+                                            Jan 01, 2024
+                                        </span>
+                                        <span th:unless="${history.leftAt != null}" style="color: var(--muted); font-style: italic;">
+                                            Still active
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div th:if="${teamHistory == null or teamHistory.isEmpty()}" 
+                             style="text-align: center; padding: 40px; color: var(--muted);">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 16px; opacity: 0.3;">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <p style="font-size: 1.1rem;">No team history available</p>
+                            <p style="font-size: 0.9rem; margin-top: 8px;">Join a team to start building your history</p>
+                        </div>
+                    </div>
+                    <!-- End Team History Tab -->
+                    
+                    <!-- Stats Tab -->
+                    <div class="tab-content" data-tab-content="stats" style="display: none; padding: 32px;">
+                        <h3 style="margin-bottom: 20px; font-size: 1.3rem; display: flex; align-items: center; gap: 10px;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            Player Statistics
+                        </h3>
+                        
+                        <div style="text-align: center; padding: 60px 20px; color: var(--muted);">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 20px; opacity: 0.3;">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 12px;">Statistics Coming Soon</p>
+                            <p style="font-size: 0.95rem; max-width: 400px; margin: 0 auto; line-height: 1.6;">
+                                Player statistics will be tracked and displayed here after games are played. 
+                                This feature is currently under development.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- End Stats Tab -->
+                    
                 </div>
                 
-                <div class="actions">
+                <div class="actions" th:if="${isOwnProfile}">
                     <a class="btn primary" href="/profile/edit">Edit Profile</a>
                     <a class="btn" href="/main">Back to Home</a>
                 </div>
                 
-                <div class="footer">
+                <div class="actions" th:unless="${isOwnProfile}">
+                    <a class="btn" href="javascript:history.back()">Back</a>
+                </div>
+                
+                <div class="footer" th:if="${isOwnProfile}">
                     <span>Update your profile information anytime.</span>
                 </div>
             </section>
         </div>
+        
+        <script>
+        // Tab switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.profile-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs
+                    tabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.style.color = 'var(--muted)';
+                        t.style.borderBottomColor = 'transparent';
+                    });
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    this.style.color = 'var(--text)';
+                    this.style.borderBottomColor = 'var(--accent)';
+                    
+                    // Hide all tab contents
+                    tabContents.forEach(content => {
+                        content.style.display = 'none';
+                        content.classList.remove('active');
+                    });
+                    
+                    // Show target tab content
+                    const targetContent = document.querySelector(`[data-tab-content="${targetTab}"]`);
+                    if (targetContent) {
+                        targetContent.style.display = 'block';
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+            
+            // Initialize first tab as active
+            if (tabs.length > 0) {
+                tabs[0].style.color = 'var(--text)';
+                tabs[0].style.borderBottomColor = 'var(--accent)';
+            }
+        });
+        </script>
     </div>
 </body>
 </html>

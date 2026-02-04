@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <title>User Details</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="center" style="max-width: 800px;">
+            <section class="card">
+                <header class="header">
+                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                        <div>
+                            <h1 th:text="${user.login}">Username</h1>
+                            <p style="color: var(--muted); margin: 0;">
+                                ID: <span th:text="${user.id}">1</span> • 
+                                <span th:text="${user.role.name()}" style="text-transform: capitalize;">Role</span>
+                            </p>
+                        </div>
+                        <a href="/admin/users" class="btn">Back to Users</a>
+                    </div>
+                </header>
+                
+                <!-- Success/Error Messages -->
+                <div th:if="${successMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(34,197,94,0.2); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; color: #86efac;">
+                    <span th:text="${successMessage}">Success message</span>
+                </div>
+                <div th:if="${errorMessage}" style="padding: 12px; margin: 0 32px 16px; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; color: #fca5a5;">
+                    <span th:text="${errorMessage}">Error message</span>
+                </div>
+                
+                <div class="content">
+                    <!-- User Information -->
+                    <h2 style="margin-bottom: 1rem;">User Information</h2>
+                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+                        <div style="display: grid; gap: 1rem;">
+                            <div>
+                                <span style="color: var(--muted);">ID:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${user.id}">1</strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">Username:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${user.login}">Username</strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">Email:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${user.email}">email@example.com</strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">In-Game ID:</span>
+                                <strong style="margin-left: 0.5rem;">
+                                    <span th:if="${user.inGameId != null and !user.inGameId.isEmpty()}" th:text="${user.inGameId}">In-Game ID</span>
+                                    <span th:unless="${user.inGameId != null and !user.inGameId.isEmpty()}" style="color: var(--muted);">Not set</span>
+                                </strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">Position:</span>
+                                <strong style="margin-left: 0.5rem;">
+                                    <span th:if="${user.position}" th:text="${user.position.name()}">Position</span>
+                                    <span th:unless="${user.position}" style="color: var(--muted);">UNDEFINED</span>
+                                </strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">Shirt Number:</span>
+                                <strong style="margin-left: 0.5rem;">
+                                    <span th:if="${user.shirtNumber != null and user.shirtNumber > 0}" th:text="${user.shirtNumber}">0</span>
+                                    <span th:unless="${user.shirtNumber != null and user.shirtNumber > 0}" style="color: var(--muted);">Not set</span>
+                                </strong>
+                            </div>
+                            <div>
+                                <span style="color: var(--muted);">Role:</span>
+                                <strong style="margin-left: 0.5rem;" th:text="${user.role.name()}">REGULAR</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Edit Profile Form -->
+                    <h2 style="margin-bottom: 1rem;">Edit Profile</h2>
+                    <form th:action="@{/admin/users/{id}/update-profile(id=${user.id})}" method="post" 
+                          style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+                        <div style="display: grid; gap: 1rem;">
+                            <div>
+                                <label for="login" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Username</label>
+                                <input type="text" id="login" name="login" th:value="${user.login}" required
+                                       style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text); font-size: 0.95rem;">
+                            </div>
+                            <div>
+                                <label for="email" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">Email</label>
+                                <input type="email" id="email" name="email" th:value="${user.email}" required
+                                       style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text); font-size: 0.95rem;">
+                            </div>
+                            <div>
+                                <label for="inGameId" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">In-Game ID</label>
+                                <input type="text" id="inGameId" name="inGameId" th:value="${user.inGameId}"
+                                       style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text); font-size: 0.95rem;">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn" style="margin-top: 1rem; background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.4);">
+                            Update Profile
+                        </button>
+                    </form>
+                    
+                    <!-- Change Password Form -->
+                    <h2 style="margin-bottom: 1rem;">Change Password</h2>
+                    <form th:action="@{/admin/users/{id}/update-password(id=${user.id})}" method="post" 
+                          style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem;">
+                        <div>
+                            <label for="newPassword" style="display: block; margin-bottom: 0.5rem; color: var(--muted);">New Password</label>
+                            <input type="password" id="newPassword" name="newPassword" required minlength="4"
+                                   style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--text); font-size: 0.95rem;">
+                            <p style="color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem;">Minimum 4 characters</p>
+                        </div>
+                        <button type="submit" class="btn" style="margin-top: 1rem; background: rgba(251,191,36,0.2); border-color: rgba(251,191,36,0.4);">
+                            Update Password
+                        </button>
+                    </form>
+                    
+                    <!-- Danger Zone -->
+                    <h2 style="margin-bottom: 1rem; color: #fca5a5;">Danger Zone</h2>
+                    <div style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; padding: 1.5rem;">
+                        <h3 style="margin: 0 0 0.5rem 0; font-size: 1rem;">Delete User</h3>
+                        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                            This action cannot be undone. This will permanently delete the user account.
+                        </p>
+                        <form th:action="@{/admin/users/{id}/delete(id=${user.id})}" method="post" 
+                              onsubmit="return confirm('Are you sure you want to delete this user? This action cannot be undone.');">
+                            <button type="submit" style="padding: 0.75rem 1.5rem; background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4); border-radius: 6px; color: #fca5a5; cursor: pointer; font-size: 0.9rem; font-weight: 500;">
+                                Delete User
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
